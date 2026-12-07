@@ -19,3 +19,9 @@ Curso aberto e gratuito do INEMA.CLUB, formato INEMA Learning v7.3: Claude Code 
 9. ⚙️ Conferir as telas: `node ~/.claude/skills/formato-curso-v73/scripts/conferir-tela.cjs .` (1366 e 390 px).
 10. 🤖 Revisor independente (Agent novo), nota em `~/projetos/wifi/scripts/revisor-nota.py`.
 11. 🧠 Publicar (só depois da revisão do Nei): commit + push dos dois repos, GitHub Pages da raiz da main.
+
+## Mais no INEMA.CLUB
+
+- [Ficha deste curso](https://www.inema.club/cursos/395-formacao-competencia-com-agentes-1-o-agente-que-faz-pare-de-copiar-e-colar-v7-3/)
+- [Guia: como aprender inteligência artificial](https://www.inema.club/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.inema.club/cursos/)
