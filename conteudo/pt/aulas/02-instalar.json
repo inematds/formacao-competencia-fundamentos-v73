@@ -323,11 +323,6 @@
           "rot": "Terminal · baixar o kit",
           "icone": "terminal",
           "conteudo": "cd ~ && git clone -q https://github.com/inematds/formacao-competencia-fundamentos-kit fundamentos-kit\ncd fundamentos-kit && git checkout -q aula2 && python3 checar.py ambiente"
-        },
-        {
-          "rot": "Enquanto o kit não está no GitHub",
-          "icone": "terminal",
-          "conteudo": "# Se o git clone acima responder 404 (repositório ainda não publicado), use a cópia local:\ngit clone ~/projetos/formacao-competencia-fundamentos-kit ~/fundamentos-kit"
         }
       ],
       "saida": {
