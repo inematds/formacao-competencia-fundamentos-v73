@@ -210,7 +210,7 @@
         {
           "rot": "Terminal · subir e chamar a API",
           "icone": "terminal",
-          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula7\npython3 api-local/servidor.py & API=$!\nuntil [ -s api-local/url.txt ]; do sleep 0.2; done\nURL=$(cat api-local/url.txt)\ncurl -s -H \"Authorization: Bearer treino-123\" \"$URL/produtos/2\"; echo\ncurl -s \"$URL/produtos/2\"; echo\nkill $API"
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula7\npython3 api-local/servidor.py & API=$!\nfor i in $(seq 50); do [ -s api-local/url.txt ] && break; sleep 0.2; done   # espera a API até 10 s\nURL=$(cat api-local/url.txt)\ncurl -s -H \"Authorization: Bearer treino-123\" \"$URL/produtos/2\"; echo\ncurl -s \"$URL/produtos/2\"; echo\nkill $API"
         }
       ],
       "saida": {
@@ -218,7 +218,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>API da Padaria em http://127.0.0.1:&lt;porta&gt; (Ctrl+C para parar)\n{\n \"id\": 2,\n \"nome\": \"Pão de queijo\",\n \"preco\": 2.5,\n \"estoque\": 4,\n \"validade\": \"2027-01-05\"\n}\n{\n \"erro\": \"chave ausente ou errada\"\n}</pre><p>A porta muda a cada vez. Com a chave, o produto; sem ela, a recusa. Pode rodar o bloco de novo: a API apaga o endereço velho ao subir e ao parar.</p>"
+            "html": "<pre>API da Padaria em http://127.0.0.1:&lt;porta&gt; (Ctrl+C para parar)\n{\n \"id\": 2,\n \"nome\": \"Pão de queijo\",\n \"preco\": 2.5,\n \"estoque\": 4,\n \"validade\": \"2027-01-05\"\n}\n{\n \"erro\": \"chave ausente ou errada\"\n}</pre><p>A porta muda a cada vez. Com a chave, o produto; sem ela, a recusa. Pode rodar o bloco de novo: a API apaga o endereço velho ao subir e ao parar. Travou? Ctrl+C; confira a pasta e a tag aula7.</p>"
           }
         ]
       }
@@ -305,6 +305,11 @@
           "conteudo": "cd ~/fundamentos-kit && chmod +x meu-cli/padaria\nmkdir -p ~/.local/bin && ln -sf \"$PWD/meu-cli/padaria\" ~/.local/bin/padaria\npadaria --help"
         },
         {
+          "rot": "O atalho, por dentro",
+          "icone": "terminal",
+          "conteudo": "# chmod +x marca o arquivo como programa\n# ln -sf cria um atalho (link) em ~/.local/bin que aponta para o seu meu-cli/padaria;\n#   -s = atalho, -f = troca um atalho antigo de mesmo nome"
+        },
+        {
           "rot": "Copiar o CLAUDE.md e a skill para fundamentos-kit",
           "icone": "terminal",
           "conteudo": "cp solucao/aula7/CLAUDE.md .\nmkdir -p .claude/skills\ncp -r solucao/aula7/.claude/skills/padaria .claude/skills/\nls -a .claude/skills    # .claude começa com ponto: é oculta, o ls sozinho não mostra"
@@ -352,7 +357,7 @@
           "titulo": "E4 · À mão",
           "min": "5 min",
           "texto": "Rode o bloco do atalho e o de copiar o CLAUDE.md e a skill.",
-          "pronto": "<code>padaria --help</code> responde de qualquer pasta, e <code>/skills</code> no claude mostra a skill padaria."
+          "pronto": "<code>padaria --help</code> responde de qualquer pasta, e <code>/skills</code> no claude aberto dentro de fundamentos-kit mostra a skill padaria."
         }
       ]
     },
@@ -419,12 +424,12 @@
           "texto": "Skill para roteiro, MCP para conexão com login, CLI para comando simples, API para o sob medida."
         },
         {
-          "t": "Três partes",
-          "texto": "Documentação, comandos que a API permite, nome da variável da chave."
-        },
-        {
           "t": "À mão",
           "texto": "Teste limpo, atalho em ~/.local/bin, linha no CLAUDE.md, skill de três linhas."
+        },
+        {
+          "t": "E o MCP?",
+          "texto": "Servidor MCP de verdade: no curso 8."
         }
       ]
     },

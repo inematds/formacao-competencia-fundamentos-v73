@@ -214,6 +214,11 @@
           "rot": "Terminal · os testes falham",
           "icone": "terminal",
           "conteudo": "cd ~/fundamentos-kit && git checkout -q aula5 && cd padaria\npython3 -m unittest 2>&1 | grep -E \"^(FAIL:|Ran|FAILED|OK)\""
+        },
+        {
+          "rot": "O que cada pedaço faz",
+          "icone": "terminal",
+          "conteudo": "# 2>&1 junta as mensagens de erro com a saída normal\n# | grep -E \"...\" passa só as linhas que interessam (FAIL, Ran, OK)"
         }
       ],
       "saida": {
@@ -247,6 +252,11 @@
           "rot": "Terminal · o agente conserta e prova",
           "icone": "terminal",
           "conteudo": "cd ~/fundamentos-kit && git checkout -q aula5 && cd padaria\nclaude -p \"$(cat ../prompts/aula5-pedido.md)\" --permission-mode acceptEdits --allowedTools \"Bash(python3 -m unittest*)\" > resposta.txt\npython3 ../checar.py aula5\ngit diff --stat"
+        },
+        {
+          "rot": "O que cada pedaço faz",
+          "icone": "terminal",
+          "conteudo": "# \"$(cat ../prompts/aula5-pedido.md)\" põe o texto do arquivo no lugar, como pedido\n# > resposta.txt guarda a resposta num arquivo em vez de mostrar na tela"
         }
       ],
       "saida": {
@@ -288,11 +298,11 @@
           "p": "Qual destes é um \"pronto quando\" que dá para conferir?",
           "opcoes": [
             "Quando o relatório estiver correto",
-            "Quando python3 -m unittest passar inteiro",
+            "Quando o código ficar mais limpo",
             "Quando o agente confirmar que testou tudo",
-            "Quando o código ficar mais limpo"
+            "Quando python3 -m unittest passar inteiro"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "Pronto se confere sem perguntar a ninguém: um comando, um número, um arquivo. \"Correto\" e \"limpo\" dependem de opinião; a confirmação do agente não é prova.",
           "ref": "passos"
         },

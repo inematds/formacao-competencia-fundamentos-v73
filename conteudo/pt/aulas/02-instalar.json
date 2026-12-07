@@ -59,7 +59,7 @@
           "icone": "usuario",
           "col": 3,
           "lin": 1,
-          "detalhe": "Na primeira vez, <code>claude</code> abre o navegador para você entrar. Precisa de plano pago com Claude Code (Pro, Max, Ultra, Team ou Enterprise); o gratuito não inclui. Nada de chave de API."
+          "detalhe": "Na primeira vez, <code>claude</code> abre o navegador para você entrar. Precisa de plano pago com Claude Code (Pro, Max, Ultra, Team ou Enterprise); o gratuito não inclui. Nada de chave de API. No Ubuntu do WSL, se o navegador não abrir sozinho, aperte <code>c</code> para copiar o endereço e cole no navegador do Windows (documentação oficial, 07/12/2026)."
         },
         {
           "id": "pasta",
@@ -216,7 +216,7 @@
         {
           "rot": "Windows · PowerShell como administrador (uma vez)",
           "icone": "terminal",
-          "conteudo": "# Menu Iniciar > digite PowerShell > botão direito > Executar como administrador\nwsl --install\n# Reinicie o computador. Abra o app Ubuntu no menu Iniciar,\n# espere descompactar e crie um usuário e uma senha (a senha não aparece ao digitar).\n# Daqui em diante, todo comando do curso vai no Ubuntu, não no PowerShell.\n# (O Claude Code roda também direto no PowerShell, mas os comandos do curso são de Linux.)"
+          "conteudo": "# Precisa de Windows 10 versão 2004 (build 19041) ou mais novo, ou Windows 11 (Microsoft, 07/12/2026).\n# Menu Iniciar > digite PowerShell > botão direito > Executar como administrador\nwsl --install\n# Reinicie o computador. Abra o app Ubuntu no menu Iniciar,\n# espere descompactar e crie um usuário e uma senha (a senha não aparece ao digitar).\n# Daqui em diante, todo comando do curso vai no Ubuntu, não no PowerShell.\n# (O Claude Code roda também direto no PowerShell, mas os comandos do curso são de Linux.)"
         },
         {
           "rot": "Ubuntu (Linux ou WSL)",
@@ -238,7 +238,7 @@
         {
           "rot": "Depois, num terminal novo",
           "icone": "terminal",
-          "conteudo": "claude --version\nclaude doctor\n# claude doctor confere a instalação e diz o que falta"
+          "conteudo": "claude --version\nclaude doctor\n# claude doctor confere a instalação e diz o que falta\n# Primeira vez: rode claude e entre com a sua conta pelo navegador.\n# No WSL, se o navegador não abrir, aperte c (copia o endereço) e cole no navegador do Windows."
         }
       ]
     },
@@ -317,7 +317,7 @@
     {
       "tipo": "codigo",
       "titulo": "Baixe o kit e confira o ambiente",
-      "sub": "git clone baixa uma cópia do kit; git checkout aula2 põe os arquivos no ponto desta aula (cada aula é uma tag, um marco salvo).",
+      "sub": "git clone baixa uma cópia do kit; git checkout aula2 põe os arquivos no ponto desta aula (cada aula é uma tag, um marco salvo). Já baixou antes? O git clone responde \"already exists\" e para: rode só a 2ª linha.",
       "blocos": [
         {
           "rot": "Terminal · baixar o kit",
@@ -430,11 +430,11 @@
           "p": "Instalou, mas o terminal diz que o comando claude não existe. O que fazer primeiro?",
           "opcoes": [
             "Instalar de novo com sudo",
-            "Abrir um terminal novo",
+            "Trocar o plano da conta",
             "Rodar claude doctor no mesmo terminal",
-            "Trocar o plano da conta"
+            "Abrir um terminal novo"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "O terminal aberto antes da instalação não conhece o comando novo. Se continuar, é o PATH (guia oficial no fim). Sudo não resolve.",
           "ref": "codigo"
         },

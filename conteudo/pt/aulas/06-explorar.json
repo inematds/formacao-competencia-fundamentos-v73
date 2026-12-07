@@ -222,7 +222,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>OK: foto de 9 arquivos guardada em .foto-checar.json\nLi o projeto e não mudei nada. Antes do plano, um aviso: **hoje 2 dos 6 testes falham.** A função `pedidos.vencido` está invertida: em `pedidos.py:19` ela compara `validade &gt; hoje`, então responde \"vencido\" para o que vence amanhã e \"não vencido\" para o que venceu ontem. Por isso o plano não usa essa função.\n\n## Plano\n\n1. **`estoque.py`**: criar a função `vencendo(produtos, dias=3, hoje=None)`. Ela devolve os produtos que vencem de hoje até daqui a 3 dias, com os dois dias incluídos, em ordem de validade. A data de \"hoje\" pode ser passada pelo teste, como `pedidos.vencido` já permite, então o teste não depende da data real.\n2. **`relatorio.py`**: depois das linhas \"Repor\", imprimir uma linha por produto: `Vence em breve: Sonho (validade 03/01)`.\n3. **`testes/test_estoque.py`** (arquivo novo): os testes com uma data de \"hoje\" fixa.\n\n**Arquivos que eu mudaria:** `estoque.py`, `relatorio.py` e `testes/test_estoque.py` (novo).\n\n## O teste que prova que ficou pronto\n\nOK: nenhum arquivo mudou desde a foto (9 arquivos)</pre><p>O plano muda a cada vez (é o modelo escrevendo) e pode citar o erro de validade da aula 5, que nesta tag ainda está lá. O que não muda: <code>OK: nenhum arquivo mudou desde a foto</code>.</p>"
+            "html": "<pre>OK: foto de 9 arquivos guardada em .foto-checar.json\nLi o projeto e não mudei nada. Antes do plano, um aviso: **hoje 2 dos 6 testes falham.** A função `pedidos.vencido` está invertida: em `pedidos.py:19` ela compara `validade &gt; hoje`, então responde \"vencido\" para o que vence amanhã e \"não vencido\" para o que venceu ontem. Por isso o plano não usa essa função.\n\n## Plano\n\n1. **`estoque.py`**: criar a função `vencendo(produtos, dias=3, hoje=None)`. Ela devolve os produtos que vencem de hoje até daqui a 3 dias, com os dois dias incluídos, em ordem de validade. A data de \"hoje\" pode ser passada pelo teste, como `pedidos.vencido` já permite, então o teste não depende da data real.\n2. **`relatorio.py`**: depois das linhas \"Repor\", imprimir uma linha por produto: `Vence em breve: Sonho (validade 03/01)`.\n3. **`testes/test_estoque.py`** (arquivo novo): os testes com uma data de \"hoje\" fixa.\n\n**Arquivos que eu mudaria:** `estoque.py`, `relatorio.py` e `testes/test_estoque.py` (novo).\n\n## O teste que prova que ficou pronto\n\nOK: nenhum arquivo mudou desde a foto (9 arquivos)</pre><p>O plano muda a cada vez (é o modelo escrevendo) e pode citar o erro de validade da aula 5, se você pulou a aula 5. O que não muda: <code>OK: nenhum arquivo mudou desde a foto</code>.</p>"
           }
         ]
       }
@@ -250,7 +250,7 @@
           "id": "e3",
           "titulo": "E3 · Olhos novos",
           "min": "5 min",
-          "texto": "Numa sessão nova (<code>/clear</code>), peça: \"Leia o INVENTARIO.md e confira com os arquivos se tem algo errado ou faltando.\"",
+          "texto": "Abra <code>claude</code> de novo (sessão nova) e peça: \"Leia o INVENTARIO.md e confira com os arquivos se tem algo errado ou faltando.\"",
           "pronto": "a resposta cita pelo menos um arquivo e diz se o inventário bate ou o que corrigir."
         }
       ]
@@ -275,11 +275,11 @@
           "p": "Para que serve guardar o inventário num arquivo do projeto?",
           "opcoes": [
             "Para o git não perder os arquivos novos",
-            "Para a próxima sessão começar sabendo",
+            "Para substituir o CLAUDE.md",
             "Para o agente conseguir ler o código",
-            "Para substituir o CLAUDE.md"
+            "Para a próxima sessão começar sabendo"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "Uma sessão nova não lembra da anterior. O inventário poupa reler tudo; o agente lê o código com ou sem ele.",
           "ref": "codigo"
         },

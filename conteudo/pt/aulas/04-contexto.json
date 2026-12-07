@@ -199,7 +199,7 @@
           "titulo": "!comando",
           "sub": "roda você",
           "icone": "terminal",
-          "detalhe": "<code>! git status</code> roda o comando direto, sem passar pelo Claude, e a saída entra na conversa."
+          "detalhe": "<code>! git status</code> (mostra o que mudou desde o último registro no git) roda o comando direto, sem passar pelo Claude, e a saída entra na conversa."
         },
         {
           "titulo": "Esc",
@@ -318,11 +318,11 @@
           "p": "Você terminou de consertar o relatório e agora quer pensar na promoção de Natal. O que fazer?",
           "opcoes": [
             "Seguir na mesma sessão",
-            "/clear e começar limpo",
+            "/rename para natal",
             "/compact e seguir",
-            "/rename para natal"
+            "/clear e começar limpo"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "Assunto novo, sessão limpa: o conserto só ocuparia a janela. /compact resume, mas o resumo ainda é do conserto.",
           "ref": "fluxo"
         },

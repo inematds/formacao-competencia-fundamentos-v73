@@ -228,7 +228,7 @@
           "titulo": "Bypass",
           "sub": "isolado",
           "icone": "x",
-          "detalhe": "<code>bypassPermissions</code>: desliga as verificações. A documentação oficial manda usar só em contêiner ou máquina virtual isolada (um computador de mentira, separado e descartável), sem internet. Como root ou com sudo, ele nem abre."
+          "detalhe": "<code>bypassPermissions</code>: desliga as verificações. A documentação oficial manda usar só em contêiner ou máquina virtual isolada (um computador de mentira, separado e descartável), sem internet. Como root (o administrador do Linux) ou com sudo, ele nem abre."
         }
       ],
       "legenda": "Um atalho que abre sempre no bypass é tentador e é o erro clássico do iniciante. Para fazer menos perguntas, use o auto.",

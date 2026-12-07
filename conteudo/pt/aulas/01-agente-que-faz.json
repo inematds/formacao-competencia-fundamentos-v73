@@ -74,7 +74,7 @@
           "icone": "check",
           "col": 3,
           "lin": 2,
-          "detalhe": "Fase 3, verificar: roda o teste, o build ou o próprio comando e lê o resultado."
+          "detalhe": "Fase 3, verificar: roda o teste, o build (a montagem do programa) ou o próprio comando e lê o resultado."
         },
         {
           "id": "ok",
@@ -213,7 +213,7 @@
     {
       "tipo": "passos",
       "titulo": "As mãos do agente",
-      "sub": "As ferramentas por dentro do Claude Code. Saber o nome deixa o pedido mais preciso.",
+      "sub": "As ferramentas por dentro do Claude Code. Os nomes em inglês são só para reconhecer quando aparecerem na tela; você não digita nenhum.",
       "passos": [
         {
           "titulo": "Ler",
@@ -326,11 +326,11 @@
           "p": "O que o Claude Code tem que o chat não tem?",
           "opcoes": [
             "Um modelo maior que o do app do chat",
-            "Acesso aos seus arquivos e comandos",
+            "Uma janela de contexto sem limite",
             "Memória de todas as suas conversas",
-            "Uma janela de contexto sem limite"
+            "Acesso aos seus arquivos e comandos"
           ],
-          "certa": 1,
+          "certa": 3,
           "explica": "O modelo pode ser o mesmo. A diferença são as mãos: ele lê, muda e roda coisas no seu computador, e por isso verifica sozinho.",
           "ref": "diagrama"
         },

@@ -37,3 +37,7 @@ setup (instalação, requisitos, autenticação, `claude doctor`), permission-mo
 - `--permission-mode manual` (cli-reference, 07/12/2026): alias de `default`, desde a v2.1.200; o `--help` lista `manual`.
 - Kit: `checar.py negado` reprova JSON de erro, sem `result` ou sem `.env`; `servidor.py` apaga o `url.txt` ao subir e ao parar (Ctrl+C ou `kill`); `checar.py aula7` usa um endereço temporário (não mexe no `url.txt` do aluno) e responde FALTA com `chmod +x` em vez de traceback; `aula4-sessao.md` com comentários em linhas próprias; `aula7-teste-limpo.md` chama `meu-cli/padaria` pelo caminho.
 - A resposta capturada da aula 2 cita `pedidos.py:20` (o modelo errou o número): a aula mantém a captura real e avisa que é a linha 19.
+
+## Revisão 2 (07/12/2026, aprovado, nota 8 → sugestões aplicadas)
+- Conferido em 07/12/2026: `wsl --install` exige Windows 10 versão 2004 (build 19041)+ ou Windows 11 (Microsoft Learn, Install WSL); login sem navegador: apertar `c` copia o endereço (code.claude.com/docs/en/troubleshoot-install).
+- Imagem da página inicial refeita como "o carteiro"; imagem da aula 7 refeita com o notebook visível. Bloco `until` da aula 7 com limite de 10 s. Quizzes: certas 6/7/8/7 nas quatro posições. MCP de verdade fica para o curso 8 (api-e-mcp).
