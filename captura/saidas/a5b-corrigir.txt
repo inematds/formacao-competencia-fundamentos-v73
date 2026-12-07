@@ -1,0 +1,3 @@
+OK: 6 testes passaram
+ padaria/pedidos.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

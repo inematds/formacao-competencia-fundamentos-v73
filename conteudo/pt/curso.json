@@ -1,0 +1,312 @@
+{
+  "id": "formacao-competencia-fundamentos-v73",
+  "lang": "pt-BR",
+  "url": "https://inematds.github.io/formacao-competencia-fundamentos-v73/",
+  "nome": "O agente que faz",
+  "sub": "Formação Competência com Agentes · curso 1 de 15",
+  "volta": {
+    "t": "INEMA.CLUB · todos os cursos",
+    "href": "https://inema.club/"
+  },
+  "lado_card": {
+    "rot": "Kit do curso",
+    "t": "Meu primeiro CLI com o Claude",
+    "texto": "Uma padaria de exemplo com um erro de propósito, uma API de treino que roda no seu computador e o checar.py que confere cada prática. Uma tag por aula (aula1 … aula7).",
+    "link": "Abrir o kit no GitHub",
+    "href": "https://github.com/inematds/formacao-competencia-fundamentos-kit"
+  },
+  "rodape": "INEMA.CLUB · conteúdo aberto e gratuito · formato INEMA Learning v7.3 · <a href=\"https://inema.club/\">inema.club</a> · <a href=\"https://github.com/inematds/formacao-competencia-fundamentos-kit\">kit do curso</a>",
+  "videos": {},
+  "inicio": {
+    "kicker": "Curso 1 de 15 · 7 aulas · Claude Code no terminal",
+    "titulo": "Pare de copiar e colar: deixe o agente ler, mudar, rodar e conferir por você",
+    "lead": "No chat, quem leva o texto de um lado para o outro é você. No Claude Code, o agente abre os arquivos, muda, roda o teste e confere sozinho. Em sete aulas você instala, abre na pasta certa, trava o que ele não pode ler, pede com \"pronto quando\" e termina com um comando seu, feito a partir da documentação de uma API.",
+    "cta": "Começar pela aula 1",
+    "cta2": {
+      "t": "Ver o kit no GitHub",
+      "href": "https://github.com/inematds/formacao-competencia-fundamentos-kit"
+    },
+    "capa_alt": "O agente que faz: Claude Code no terminal, do zero.",
+    "numeros": [
+      {
+        "v": "7",
+        "t": "aulas, uma peça do mapa por vez"
+      },
+      {
+        "v": "0",
+        "t": "chave de API: roda pela sua assinatura"
+      },
+      {
+        "v": "6",
+        "t": "testes que o agente faz passar sozinho"
+      },
+      {
+        "v": "1",
+        "t": "comando seu no terminal, no fim"
+      }
+    ],
+    "aulas_titulo": "As aulas",
+    "aulas_sub": "Cada aula acende uma parte do mapa. No kit, cada aula é uma tag: git checkout aula2, aula3…",
+    "blocos": [
+      {
+        "t": "Para quem é",
+        "itens": [
+          "Quem usa o Claude ou o ChatGPT no chat e quer que a IA faça a tarefa, não só descreva.",
+          "Quem nunca abriu o terminal ou abriu pouco: a aula 2 começa do zero, com um ensaio sem risco.",
+          "Quem tem um plano pago do Claude com Claude Code (o gratuito não inclui). Faça uma aula por vez, aplicando no kit."
+        ]
+      },
+      {
+        "t": "O que você sai fazendo",
+        "itens": [
+          "Abrir o Claude Code na pasta certa, com as permissões certas e o .env travado.",
+          "Pedir com resultado e \"pronto quando\", e ver o agente provar com teste.",
+          "Transformar a documentação de uma API num comando seu, testado numa sessão limpa."
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "pular": "Pular para o conteúdo",
+    "aulas": "Aulas",
+    "concluido": "concluído",
+    "aula": "Aula",
+    "nesta_aula": "Nesta aula, você vai aprender:",
+    "objetivo": "Objetivo:",
+    "proxima_aula": "Próxima aula",
+    "aula_anterior": "Aula anterior",
+    "voltar_inicio": "Voltar ao início do curso",
+    "marcar_concluida": "Marcar aula como concluída",
+    "dg_dica": "Clique em cada bloco do diagrama para ver o que ele faz.",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "selo_simulacao": "Simulação: exemplo ilustrativo",
+    "selo_real": "Exemplo do repositório",
+    "pronto_quando": "Pronto quando:",
+    "fiz": "Fiz este exercício",
+    "video_pagina": "Página do vídeo com roteiro",
+    "pergunta": "Pergunta",
+    "de": "de",
+    "cert_tag": "competência",
+    "correto": "Correto",
+    "errado": "Não é essa",
+    "quiz_aguarda": "Escolha uma alternativa. A explicação aparece depois da sua tentativa.",
+    "proxima_pergunta": "Próxima pergunta",
+    "quiz_ver": "Ver resultado",
+    "quiz_fim": "Teste concluído",
+    "quiz_total": "Você acertou {a} de {n}. Acertando todas, a aula é marcada como concluída.",
+    "aparencia": "Aparência",
+    "tamanho_texto": "Tamanho do texto",
+    "tema": "Tema",
+    "tema_escuro": "Escuro",
+    "tema_papel": "Papel claro",
+    "role_dica": "Role a página: cada etapa abaixo acende a sua parte do diagrama.",
+    "pre_requisito": "requer",
+    "ver_aula": "Ver a aula",
+    "mapa_dica": "Clique num exercício para ver o que fazer e o \"pronto quando\".",
+    "etapas": "Etapas",
+    "exercicios": "exercícios",
+    "rever": "Rever:",
+    "revisar_erradas": "Revisar as erradas",
+    "refazer": "Refazer o teste",
+    "h_semana": "h por semana",
+    "data_inicio": "Data de início",
+    "ritmo": "Tempo disponível",
+    "gerar_plano": "Gerar meu plano",
+    "baixar_md": "Baixar plano.md",
+    "baixar_ics": "Baixar para o calendário (.ics)",
+    "ind_estudo": "Estudo (aulas)",
+    "ind_pratica": "Prática declarada",
+    "ind_nota": "Prática = exercícios que você marcou como feitos. A comprovação vem na prova da certificação.",
+    "estudo": {
+      "titulo": "Seu estudo",
+      "continuar": "Continuar de onde parei",
+      "comecar": "Começar pela aula 1",
+      "cta_continuar": "Continuar a aula {n}",
+      "hoje": "hoje",
+      "ontem": "ontem",
+      "ha_dias": "há {n} dias",
+      "desempenho": "Desempenho nos testes",
+      "notas": "Minhas anotações",
+      "dados": "Copiar meus dados",
+      "sem_testes": "Nenhum teste feito ainda. O teste fica no fim de cada aula.",
+      "nao_fez": "teste ainda não feito",
+      "ultimo": "Último",
+      "melhor": "Melhor",
+      "tentativas": "tentativas",
+      "tentativa": "tentativa",
+      "tudo_certo": "Acertou tudo no último teste.",
+      "rever": "Para rever",
+      "resposta": "Resposta certa:",
+      "ir_teste": "Refazer o teste",
+      "sem_notas": "Nenhuma anotação ainda. Na aula, selecione um trecho do texto e toque em Marcar ou Anotar.",
+      "so_marcado": "(só marcado)",
+      "marcar": "Marcar",
+      "anotar": "Anotar",
+      "salvar": "Salvar",
+      "apagar": "Apagar marca",
+      "fechar": "Fechar",
+      "nota_ph": "Escreva sua anotação sobre este trecho…",
+      "um_bloco": "Marque dentro de um parágrafo só.",
+      "nao_marca": "Este trecho não pode ser marcado.",
+      "dados_exp": "Seu progresso, suas anotações e as notas dos testes ficam só neste navegador. Baixe uma cópia (.json) para guardar ou para continuar em outro computador ou navegador; lá, carregue a cópia. Carregar soma com o que já existe e não apaga nada.",
+      "exportar": "Baixar cópia",
+      "importar": "Carregar cópia",
+      "import_ok": "Cópia carregada ({n} itens). Atualizando a página…",
+      "import_erro": "Arquivo não reconhecido. Nada foi alterado.",
+      "import_outro": "Esta cópia é de outro curso. Nada foi alterado.",
+      "export_ok": "Cópia baixada."
+    },
+    "conv_dica": "Escolha a sua resposta. O comentário aparece logo depois e a conversa segue conforme a escolha.",
+    "conv_voce": "Você",
+    "conv_escolha": "Sua resposta",
+    "conv_boa": "Boa escolha",
+    "conv_meio": "Dá para melhorar",
+    "conv_ruim": "Escolha fraca",
+    "conv_fim": "Fim da conversa",
+    "conv_placar": "Você fez {p} de {m} pontos possíveis.",
+    "conv_licao": "Lição:",
+    "conv_recomecar": "Recomeçar a conversa",
+    "conv_feita": "Seu melhor placar: {p} de {m} pontos."
+  },
+  "icone": "terminal",
+  "kit": {
+    "repo": "https://github.com/inematds/formacao-competencia-fundamentos-kit",
+    "local": "~/projetos/formacao-competencia-fundamentos-kit"
+  },
+  "mapa": {
+    "titulo": "O mapa do agente que faz",
+    "sub": "Do seu pedido ao resultado conferido. Clique numa peça para ver o que ela faz e em que aula ela entra.",
+    "aqui": "Você está aqui",
+    "aqui_sub": "as peças acesas são as desta aula",
+    "nos": [
+      {
+        "id": "pedido",
+        "titulo": "Pedido",
+        "sub": "com pronto",
+        "icone": "chat",
+        "col": 1,
+        "lin": 1,
+        "detalhe": "O que você escreve: o resultado que quer, o \"pronto quando\" e como conferir. Pedido sem pronto vira os 80% vistosos."
+      },
+      {
+        "id": "pasta",
+        "titulo": "Pasta",
+        "sub": "o escopo",
+        "icone": "pasta",
+        "col": 2,
+        "lin": 1,
+        "detalhe": "Onde o Claude Code foi aberto. É o que ele enxerga e pode mudar. Nunca a pasta pessoal inteira."
+      },
+      {
+        "id": "permissoes",
+        "titulo": "Permissões",
+        "sub": "o portão",
+        "icone": "cadeado",
+        "col": 3,
+        "lin": 1,
+        "detalhe": "O modo (Manual, accept edits, plan, auto…) e as regras <code>deny</code> decidem o que roda sem perguntar, o que pergunta e o que é recusado."
+      },
+      {
+        "id": "contexto",
+        "titulo": "Contexto",
+        "sub": "a bateria",
+        "icone": "memoria",
+        "col": 1,
+        "lin": 2,
+        "detalhe": "Tudo o que o agente leu na sessão. É finito: <code>/context</code> mostra o que ocupa, <code>/clear</code> começa limpo."
+      },
+      {
+        "id": "loop",
+        "titulo": "Loop",
+        "sub": "lê, age, confere",
+        "icone": "robo",
+        "col": 2,
+        "lin": 2,
+        "detalhe": "O motor do agente: reunir contexto, agir, verificar, e de novo até o pronto ser verdade."
+      },
+      {
+        "id": "ferramentas",
+        "titulo": "Ferramentas",
+        "sub": "as mãos",
+        "icone": "terminal",
+        "col": 3,
+        "lin": 2,
+        "detalhe": "Ler, buscar, editar arquivos, rodar comandos no terminal. É o que separa o agente do chat."
+      },
+      {
+        "id": "plano",
+        "titulo": "Plano",
+        "sub": "antes de agir",
+        "icone": "lista",
+        "col": 1,
+        "lin": 3,
+        "detalhe": "Explorar e planejar antes de mudar: inventário do projeto e modo plan, que só lê."
+      },
+      {
+        "id": "verificar",
+        "titulo": "Verificar",
+        "sub": "a prova",
+        "icone": "check",
+        "col": 2,
+        "lin": 3,
+        "detalhe": "Teste, comando ou olhos novos que provam o pronto. Se falha, o loop roda de novo."
+      },
+      {
+        "id": "cli",
+        "titulo": "Seu CLI",
+        "sub": "mão nova",
+        "icone": "chip",
+        "col": 3,
+        "lin": 3,
+        "detalhe": "Um comando seu, feito da documentação de uma API: vira mais uma ferramenta que o agente usa."
+      }
+    ],
+    "ligacoes": [
+      {
+        "de": "pedido",
+        "para": "pasta",
+        "rot": "abre"
+      },
+      {
+        "de": "pasta",
+        "para": "loop"
+      },
+      {
+        "de": "contexto",
+        "para": "loop",
+        "rot": "lê"
+      },
+      {
+        "de": "loop",
+        "para": "ferramentas",
+        "rot": "usa"
+      },
+      {
+        "de": "permissoes",
+        "para": "ferramentas",
+        "rot": "trava"
+      },
+      {
+        "de": "plano",
+        "para": "loop",
+        "rot": "guia"
+      },
+      {
+        "de": "loop",
+        "para": "verificar"
+      },
+      {
+        "de": "verificar",
+        "para": "loop",
+        "rot": "de novo",
+        "volta": "dir"
+      },
+      {
+        "de": "cli",
+        "para": "ferramentas",
+        "rot": "soma"
+      }
+    ]
+  }
+}

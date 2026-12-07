@@ -1,0 +1,4 @@
+FAIL: test_nao_vencido_amanha (testes.test_pedidos.TestPedidos.test_nao_vencido_amanha)
+FAIL: test_vencido_ontem (testes.test_pedidos.TestPedidos.test_vencido_ontem)
+Ran 6 tests in 0.000s
+FAILED (failures=2)

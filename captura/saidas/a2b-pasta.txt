@@ -1,0 +1,7 @@
+~/fundamentos-kit/padaria
+dados
+estoque.py
+pedidos.py
+relatorio.py
+testes
+OK: pasta de projeto com 5 itens, fora da pasta pessoal

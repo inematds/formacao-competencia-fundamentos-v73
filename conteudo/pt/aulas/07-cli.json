@@ -1,0 +1,436 @@
+{
+  "slug": "cli",
+  "num": 7,
+  "menu": "CLI",
+  "titulo": "Da documentação de uma API ao seu próprio comando",
+  "titulo_curto": "Seu CLI",
+  "minutos": 20,
+  "lead": "Toda API que você consulta no navegador pode virar um comando de terminal, e o agente o escreve a partir da documentação. Nesta aula você entende quando usar API, CLI, MCP ou skill, pede o comando padaria com um pedido de três partes, testa numa sessão que não o escreveu e o deixa à mão: atalho, linha no CLAUDE.md e uma skill de três linhas.",
+  "objetivo": "criar com o Claude um comando de terminal a partir da documentação de uma API, testá-lo numa sessão limpa e deixá-lo à mão do agente.",
+  "competencias": [
+    "escolher-api-cli-mcp-ou-skill",
+    "criar-um-cli-com-o-agente",
+    "testar-com-olhos-novos"
+  ],
+  "pecas": [
+    "cli",
+    "ferramentas",
+    "verificar"
+  ],
+  "aprende": [
+    {
+      "t": "API, CLI, MCP ou skill: qual camada para cada tarefa"
+    },
+    {
+      "t": "O pedido de três partes: documentação, comandos, chave"
+    },
+    {
+      "t": "Teste limpo, atalho, gatilho no CLAUDE.md e skill"
+    }
+  ],
+  "hero_alt": "Dedo aperta a tecla Enter amarela de um teclado escuro.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Qual camada usar?",
+      "sub": "Use a camada mais alta que resolve; desça quando precisar de mais controle. Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "tarefa",
+          "titulo": "Tarefa",
+          "sub": "com um serviço",
+          "icone": "alvo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Algo que envolve um sistema de fora: estoque, agenda, pagamentos, nuvem."
+        },
+        {
+          "id": "roteiro",
+          "titulo": "Roteiro?",
+          "sub": "sempre igual",
+          "icone": "lista",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "É um passo a passo que você repete (o checklist do fechamento, a triagem da caixa)?"
+        },
+        {
+          "id": "skill",
+          "titulo": "Skill",
+          "sub": "o roteiro",
+          "icone": "caneta",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Um SKILL.md com o roteiro. Só a descrição fica no contexto; o resto carrega quando é usada. Ela chama o CLI, o MCP ou o que precisar."
+        },
+        {
+          "id": "conexao",
+          "titulo": "Conexão?",
+          "sub": "login, ao vivo",
+          "icone": "nuvem",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Precisa de login pelo navegador (OAuth), dado ao vivo ou o mesmo acesso para o time todo?"
+        },
+        {
+          "id": "mcp",
+          "titulo": "MCP",
+          "sub": "a ponte",
+          "icone": "compartilhar",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Um servidor MCP liga o Claude ao serviço, com descoberta das ferramentas. Hoje elas carregam sob demanda (tool search), mas cada chamada ainda custa contexto."
+        },
+        {
+          "id": "comando",
+          "titulo": "Comando?",
+          "sub": "simples",
+          "icone": "terminal",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "Operações simples e sem estado: listar, consultar, mandar. O Claude roda pelo terminal e lê a saída."
+        },
+        {
+          "id": "cli",
+          "titulo": "CLI",
+          "sub": "o comando",
+          "icone": "chip",
+          "col": 3,
+          "lin": 3,
+          "detalhe": "Um comando de terminal. Se o serviço não tem um, o Claude escreve a partir da documentação da API. É o desta aula."
+        },
+        {
+          "id": "api",
+          "titulo": "API",
+          "sub": "a fonte",
+          "icone": "camadas",
+          "col": 1,
+          "lin": 3,
+          "detalhe": "Acesso cru, chamada por chamada, com a chave em cada requisição. Para integração sob medida dentro de um programa."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "tarefa",
+          "para": "roteiro"
+        },
+        {
+          "de": "roteiro",
+          "para": "skill",
+          "rot": "sim"
+        },
+        {
+          "de": "roteiro",
+          "para": "conexao",
+          "rot": "não"
+        },
+        {
+          "de": "conexao",
+          "para": "mcp",
+          "rot": "sim"
+        },
+        {
+          "de": "conexao",
+          "para": "comando",
+          "rot": "não"
+        },
+        {
+          "de": "comando",
+          "para": "cli",
+          "rot": "sim"
+        },
+        {
+          "de": "comando",
+          "para": "api",
+          "rot": "não"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "tarefa",
+            "roteiro",
+            "skill"
+          ],
+          "ligar": [
+            "tarefa>roteiro",
+            "roteiro>skill"
+          ],
+          "titulo": "Roteiro que se repete: skill.",
+          "texto": "\"Toda sexta, conferir o estoque e listar o que repor.\" O roteiro vira skill, que chama o comando."
+        },
+        {
+          "acende": [
+            "roteiro",
+            "conexao",
+            "mcp"
+          ],
+          "ligar": [
+            "roteiro>conexao",
+            "conexao>mcp"
+          ],
+          "titulo": "Login e dado ao vivo: MCP.",
+          "texto": "Ler os erros de um serviço em tempo real e abrir um chamado: um servidor MCP faz a ponte."
+        },
+        {
+          "acende": [
+            "conexao",
+            "comando",
+            "cli"
+          ],
+          "ligar": [
+            "conexao>comando",
+            "comando>cli"
+          ],
+          "titulo": "Consulta simples: CLI.",
+          "texto": "\"Quais pedidos estão abertos?\" Um comando responde. Gasta pouco contexto e qualquer script usa."
+        },
+        {
+          "acende": [
+            "comando",
+            "api"
+          ],
+          "ligar": [
+            "comando>api"
+          ],
+          "titulo": "Sob medida: API.",
+          "texto": "Juntar dois serviços num fluxo próprio, dentro de um programa: aí se fala direto com a API."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "A API de treino",
+      "sub": "Roda só no seu computador, com uma chave de treino. Com uma API de verdade o caminho é o mesmo; só muda a documentação e a chave.",
+      "blocos": [
+        {
+          "rot": "Arquivo · api-local/DOCS.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "# API da Padaria (treino, local)\n\nUma API pequena que roda só no seu computador. Serve para treinar o caminho \"documentação → CLI\"\nsem conta, sem internet e sem gastar nada. Com uma API de verdade o caminho é o mesmo: você aponta\na documentação dela, diz que comandos quer e onde está a chave.\n\n## Subir\n\n    python3 api-local/servidor.py\n\nO endereço (porta livre, muda a cada vez) fica em `api-local/url.txt`.\n\n## Autenticação\n\nToda chamada leva o cabeçalho:\n\n    Authorization: Bearer <PADARIA_TOKEN>\n\nA chave de treino é `treino-123`. Sem ela, ou com outra, a resposta é `401 {\"erro\": \"chave ausente ou errada\"}`.\n\n## Endpoints (só leitura)\n\n| Método | Caminho | Devolve |\n|---|---|---|\n| GET | `/produtos` | lista de produtos: `id`, `nome`, `preco`, `estoque`, `validade` (AAAA-MM-DD) |\n| GET | `/produtos/<id>` | um produto; `404` se não existir |\n| GET | `/pedidos` | lista de pedidos: `id`, `cliente`, `status`, `itens` (`produto`, `preco`, `qtd`) |\n| GET | `/pedidos?status=aberto` | só os pedidos com aquele status (`aberto` ou `entregue`) |\n\nRespostas em JSON (UTF-8). Não existe rota para criar, mudar ou apagar: a API não deixa, então o CLI também não pode."
+        },
+        {
+          "rot": "Terminal · subir e chamar a API",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula7\npython3 api-local/servidor.py & API=$!\nuntil [ -s api-local/url.txt ]; do sleep 0.2; done\nURL=$(cat api-local/url.txt)\ncurl -s -H \"Authorization: Bearer treino-123\" \"$URL/produtos/2\"; echo\ncurl -s \"$URL/produtos/2\"; echo\nkill $API"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>API da Padaria em http://127.0.0.1:&lt;porta&gt; (Ctrl+C para parar)\n{\n \"id\": 2,\n \"nome\": \"Pão de queijo\",\n \"preco\": 2.5,\n \"estoque\": 4,\n \"validade\": \"2027-01-05\"\n}\n{\n \"erro\": \"chave ausente ou errada\"\n}</pre><p>A porta muda a cada vez. Com a chave, o produto; sem ela, a recusa.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "passos",
+      "titulo": "O pedido de três partes",
+      "sub": "Sem a lista de comandos, ele inventa nomes; sem dizer onde está a chave, ele pede para você colar a chave na conversa.",
+      "passos": [
+        {
+          "titulo": "Documentação",
+          "sub": "onde ler",
+          "texto": [
+            "O arquivo ou o endereço da documentação. O Claude lê e desenha os comandos a partir dela."
+          ]
+        },
+        {
+          "titulo": "Comandos",
+          "sub": "o que quer",
+          "texto": [
+            "A lista do que você quer, dentro do que a API permite. Esta API só lê: pedir \"cancelar pedido\" não dá, e o pedido diz isso."
+          ]
+        },
+        {
+          "titulo": "Chave",
+          "sub": "onde fica",
+          "texto": [
+            "O nome da variável de ambiente (<code>PADARIA_TOKEN</code>). A chave nunca vai no pedido nem no código; com API de verdade, fica num .env travado (aula 3)."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Peça o comando",
+      "sub": "Abra claude dentro de fundamentos-kit e cole o pedido. O pronto quando é o checar.py.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula7-cli.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "A documentação da API está em api-local/DOCS.md (a API sobe com python3 api-local/servidor.py).\nCrie um comando de terminal chamado padaria, em Python, só com a biblioteca padrão, no arquivo meu-cli/padaria.\nComandos que eu quero (só o que a API permite; ela só lê):\n- padaria produtos: lista com nome, preço em reais e estoque\n- padaria produto <id>: um produto\n- padaria pedidos --status aberto: pedidos com o total em reais\nA chave vem da variável PADARIA_TOKEN e o endereço da variável PADARIA_API (ou do api-local/url.txt).\nPronto quando: python3 checar.py aula7 meu-cli/padaria termina com OK."
+        },
+        {
+          "rot": "Terminal · conferir a solução de referência",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula7\npython3 checar.py aula7 solucao/aula7/padaria"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>$ padaria --help -&gt; saída 0\n$ padaria produtos -&gt; saída 0\n$ padaria pedidos --status aberto -&gt; saída 0\nOK: 3 comandos responderam contra a API local</pre><p>Esta é a conferência do CLI de referência do kit (<code>solucao/aula7/padaria</code>). O seu, em <code>meu-cli/padaria</code>, tem de dar o mesmo OK.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Teste com olhos novos",
+      "sub": "Numa sessão que não escreveu o comando: /clear, ou outro terminal. Ela não sabe o que \"devia\" funcionar; só usa.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula7-teste-limpo.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "Você não escreveu este comando. Teste o padaria como um usuário novo:\nrode padaria --help, depois cada comando que a ajuda mostra, e me diga\no que funcionou, o que deu erro e o que a ajuda promete e não faz."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Deixe à mão",
+      "sub": "Atalho em ~/.local/bin (a mesma pasta onde o instalador pôs o claude), sem sudo. Depois, uma linha no CLAUDE.md do projeto e uma skill de três linhas.",
+      "blocos": [
+        {
+          "rot": "Terminal · o atalho",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && chmod +x meu-cli/padaria\nmkdir -p ~/.local/bin && ln -sf \"$PWD/meu-cli/padaria\" ~/.local/bin/padaria\npadaria --help"
+        },
+        {
+          "rot": "Arquivo · solucao/aula7/CLAUDE.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "# Meu CLI da padaria\n\nQuando eu falar em produto, estoque ou pedido da padaria numa frase, use o comando `padaria` no terminal\n(`padaria --help` mostra os comandos). Ele só lê: a API não deixa criar nem apagar."
+        },
+        {
+          "rot": "Arquivo · solucao/aula7/.claude/skills/padaria/SKILL.md (tag aula7)",
+          "icone": "arquivo",
+          "conteudo": "---\ndescription: Consulta produtos, estoque e pedidos da padaria pelo comando padaria. Use quando eu pedir algo sobre a padaria.\n---\nRode `padaria --help`, escolha o comando certo, rode e responda em uma frase com os números que ele mostrou."
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: o seu comando",
+      "sub": "Dentro de fundamentos-kit, na tag aula7 (git checkout -q aula7).",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · A API",
+          "min": "3 min",
+          "texto": "Rode o bloco Subir e chamar a API.",
+          "pronto": "aparece o Pão de queijo com a chave e <code>chave ausente ou errada</code> sem ela."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · O comando",
+          "min": "15 min",
+          "texto": "Abra <code>claude</code> em fundamentos-kit e cole o pedido de prompts/aula7-cli.md.",
+          "pronto": "<code>python3 checar.py aula7 meu-cli/padaria</code> termina com <code>OK: 3 comandos responderam contra a API local</code>."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Olhos novos",
+          "min": "5 min",
+          "texto": "Suba a API (<code>python3 api-local/servidor.py &amp;</code>), rode <code>export PADARIA_TOKEN=treino-123</code> e, numa sessão nova, cole o pedido de teste limpo.",
+          "pronto": "a resposta lista o que funcionou e o que falhou em cada comando que a ajuda mostra."
+        },
+        {
+          "id": "e4",
+          "titulo": "E4 · À mão",
+          "min": "5 min",
+          "texto": "Rode o bloco do atalho. Copie a linha do CLAUDE.md e a skill para fundamentos-kit (<code>CLAUDE.md</code> e <code>.claude/skills/padaria/SKILL.md</code>).",
+          "pronto": "<code>padaria --help</code> responde de qualquer pasta, e <code>/skills</code> no claude mostra a skill padaria."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Toda sexta você repete o mesmo roteiro: consultar o estoque e listar o que repor. Qual camada guarda esse roteiro?",
+          "opcoes": [
+            "API",
+            "MCP",
+            "Skill",
+            "Nenhuma: cole o roteiro toda vez"
+          ],
+          "certa": 2,
+          "explica": "Roteiro que se repete vira skill; ela chama o CLI. Colar toda vez é o erro que a skill resolve.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Onde fica a chave da API no pedido do CLI?",
+          "opcoes": [
+            "Colada no pedido, para ele testar",
+            "Escrita no código do CLI",
+            "Em lugar nenhum: o CLI funciona sem",
+            "Numa variável de ambiente, e o pedido diz só o nome dela"
+          ],
+          "certa": 3,
+          "explica": "O pedido cita o nome da variável. Chave no pedido fica no histórico; no código, vai parar no git.",
+          "ref": "passos"
+        },
+        {
+          "p": "Por que testar o CLI numa sessão que não o escreveu?",
+          "opcoes": [
+            "Porque quem escreveu tende a testar só o que já sabe que funciona",
+            "Porque a sessão antiga já não consegue rodar comandos de terminal nenhum",
+            "Porque o checar.py exige",
+            "Porque economiza a assinatura"
+          ],
+          "certa": 0,
+          "explica": "A sessão nova só tem a ajuda do comando, como um usuário novo. Pega o que a ajuda promete e não faz.",
+          "ref": "codigo"
+        },
+        {
+          "p": "Por que o atalho vai em ~/.local/bin e não em /usr/local/bin com sudo?",
+          "opcoes": [
+            "Porque /usr/local/bin não existe no Linux",
+            "Porque é a sua pasta: não precisa de senha de administrador nem dar poder de sistema ao agente",
+            "Porque o sudo apaga o comando depois",
+            "Porque o claude só lê atalhos de lá"
+          ],
+          "certa": 1,
+          "explica": "~/.local/bin é sua e é onde o instalador nativo põe o claude: se o claude roda, ela já está no PATH. Sudo dá poder de sistema sem necessidade.",
+          "ref": "codigo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Camadas",
+          "texto": "Skill para roteiro, MCP para conexão com login, CLI para comando simples, API para o sob medida."
+        },
+        {
+          "t": "Três partes",
+          "texto": "Documentação, comandos que a API permite, nome da variável da chave."
+        },
+        {
+          "t": "À mão",
+          "texto": "Teste limpo, atalho em ~/.local/bin, linha no CLAUDE.md, skill de três linhas."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Skills (documentação oficial)",
+          "href": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "t": "MCP no Claude Code",
+          "href": "https://code.claude.com/docs/en/mcp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "slug": "pronto",
+  "num": 5,
+  "menu": "Pronto",
+  "titulo": "Peça o resultado e diga quando está pronto",
+  "titulo_curto": "Pedido com pronto",
+  "minutos": 15,
+  "lead": "\"Conserte o relatório\" deixa o agente decidir sozinho quando parar, e ele tende a parar na parte vistosa. Pedido bom diz o resultado, não os passos, e diz como provar que ficou pronto. Nesta aula a padaria tem dois testes falhando de propósito; você escreve o pedido e o agente só entrega quando os seis passam.",
+  "objetivo": "escrever um pedido com resultado, pronto quando e forma de verificar, e conferir a prova que o agente entrega.",
+  "competencias": [
+    "escrever-pedido-com-pronto",
+    "conferir-a-prova"
+  ],
+  "pecas": [
+    "pedido",
+    "loop",
+    "ferramentas",
+    "verificar"
+  ],
+  "aprende": [
+    {
+      "t": "As três partes de um pedido que dá para conferir"
+    },
+    {
+      "t": "Resultado em vez de passos"
+    },
+    {
+      "t": "Liberar só o teste no claude -p e conferir sozinho"
+    }
+  ],
+  "hero_alt": "Mulher comemora diante do monitor com a lista toda marcada em verde.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O pedido que se confere",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "resultado",
+          "titulo": "Resultado",
+          "sub": "o quê",
+          "icone": "alvo",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O que tem de ser verdade no fim: \"vencido() diz True quando a validade já passou\". Não diga a linha a mudar: deixe o agente achar."
+        },
+        {
+          "id": "pronto",
+          "titulo": "Pronto quando",
+          "sub": "a prova",
+          "icone": "check",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Uma coisa que dá para rodar ou olhar: \"python3 -m unittest passa inteiro, sem mudar nenhum teste\"."
+        },
+        {
+          "id": "como",
+          "titulo": "Verifique",
+          "sub": "rode antes",
+          "icone": "terminal",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "\"Rode os testes antes de dizer que terminou.\" Sem isso, ele pode entregar sem conferir."
+        },
+        {
+          "id": "loop",
+          "titulo": "Loop",
+          "sub": "contexto, ação",
+          "icone": "robo",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "O agente lê os testes, acha a comparação invertida e muda."
+        },
+        {
+          "id": "testes",
+          "titulo": "Testes",
+          "sub": "passam?",
+          "icone": "lista",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Ele roda <code>python3 -m unittest</code> (liberado com --allowedTools) e lê o resultado."
+        },
+        {
+          "id": "voce",
+          "titulo": "Você",
+          "sub": "confere",
+          "icone": "usuario",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "No fim, você confere a prova por conta própria: <code>checar.py aula5</code> e <code>git diff</code>."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "resultado",
+          "para": "pronto"
+        },
+        {
+          "de": "pronto",
+          "para": "como"
+        },
+        {
+          "de": "como",
+          "para": "testes"
+        },
+        {
+          "de": "loop",
+          "para": "testes"
+        },
+        {
+          "de": "testes",
+          "para": "loop",
+          "rot": "falha",
+          "volta": "baixo"
+        },
+        {
+          "de": "loop",
+          "para": "voce",
+          "rot": "passa"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "resultado",
+            "pronto",
+            "como"
+          ],
+          "ligar": [
+            "resultado>pronto",
+            "pronto>como"
+          ],
+          "titulo": "Três partes.",
+          "texto": "Resultado, pronto quando e como verificar. Cabem em quatro linhas."
+        },
+        {
+          "acende": [
+            "loop",
+            "testes"
+          ],
+          "ligar": [
+            "loop>testes",
+            "como>testes"
+          ],
+          "titulo": "Ele muda e testa.",
+          "texto": "Troca o sinal da comparação e roda os seis testes."
+        },
+        {
+          "acende": [
+            "testes",
+            "loop"
+          ],
+          "ligar": [
+            "testes>loop"
+          ],
+          "titulo": "Falhou? De novo.",
+          "texto": "Se algum teste ainda falha, a saída do teste vira contexto para a próxima volta."
+        },
+        {
+          "acende": [
+            "loop",
+            "voce"
+          ],
+          "ligar": [
+            "loop>voce"
+          ],
+          "titulo": "Você confere.",
+          "texto": "Os seis passam. Você roda o checar.py e olha o diff: uma linha mudou."
+        }
+      ]
+    },
+    {
+      "tipo": "passos",
+      "titulo": "Passos × resultado",
+      "sub": "O mesmo conserto, pedido de dois jeitos.",
+      "passos": [
+        {
+          "titulo": "Passos",
+          "sub": "você pensa",
+          "texto": [
+            "Você diz qual arquivo abrir, qual linha mudar e o que escrever. Se o seu diagnóstico estiver errado, ele obedece e erra junto."
+          ],
+          "exemplo": {
+            "rot": "Pedido em passos",
+            "texto": "Abra pedidos.py, vá na linha 20 e troque o maior por menor."
+          }
+        },
+        {
+          "titulo": "Resultado",
+          "sub": "ele pensa",
+          "texto": [
+            "Você diz o que tem de ser verdade e como provar. Ele procura a causa, muda e confere. Se a causa for outra, o teste mostra."
+          ],
+          "exemplo": {
+            "rot": "Pedido em resultado",
+            "texto": "Produto de ontem aparece como não vencido. Quero que vencido() diga True quando a validade passou. Pronto quando: os testes passam, sem mudar teste."
+          }
+        },
+        {
+          "titulo": "Sem pronto",
+          "sub": "80% vistoso",
+          "texto": [
+            "Sem pronto, ele para quando parece bom: o formulário bonito sem nada salvando por trás, a função nova sem teste. O pronto é o que impede isso."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Veja o erro antes",
+      "sub": "Os dois testes de validade falham. É o ponto de partida.",
+      "blocos": [
+        {
+          "rot": "Terminal · os testes falham",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula5 && cd padaria\npython3 -m unittest 2>&1 | grep -E \"^(FAIL:|Ran|FAILED|OK)\""
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>FAIL: test_nao_vencido_amanha (testes.test_pedidos.TestPedidos.test_nao_vencido_amanha)\nFAIL: test_vencido_ontem (testes.test_pedidos.TestPedidos.test_vencido_ontem)\nRan 6 tests in 0.000s\nFAILED (failures=2)</pre>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O pedido com pronto",
+      "sub": "Quatro linhas. Está no kit.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula5-pedido.md (tag aula5)",
+          "icone": "arquivo",
+          "conteudo": "Os testes de pedidos.py falham na validade: produto de ontem aparece como não vencido.\nResultado que eu quero: vencido() diz True quando a validade já passou.\nPronto quando: python3 -m unittest passa inteiro, sem mudar nenhum teste.\nRode os testes para verificar antes de dizer que terminou."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Peça e confira",
+      "sub": "accept edits deixa editar; o --allowedTools libera só o comando dos testes. A resposta do Claude vai para resposta.txt; o que importa são as linhas do checar.py e do diff.",
+      "blocos": [
+        {
+          "rot": "Terminal · o agente conserta e prova",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula5 && cd padaria\nclaude -p \"$(cat ../prompts/aula5-pedido.md)\" --permission-mode acceptEdits --allowedTools \"Bash(python3 -m unittest*)\" > resposta.txt\npython3 ../checar.py aula5\ngit diff --stat"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: 6 testes passaram\n padaria/pedidos.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)</pre><p>Uma linha mudou em <code>pedidos.py</code>. A conversa do Claude, em <code>resposta.txt</code>, muda a cada vez; a prova não.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: pedido que se confere",
+      "sub": "Faça na ordem, dentro de fundamentos-kit.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · O conserto",
+          "min": "8 min",
+          "texto": "Rode os blocos Veja o erro antes e Peça e confira.",
+          "pronto": "o checar.py responde <code>OK: 6 testes passaram</code> e o <code>git diff --stat</code> mostra só <code>padaria/pedidos.py</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · O seu pedido",
+          "min": "10 min",
+          "texto": "Escreva um pedido para uma tarefa sua com as três partes: resultado, pronto quando e como verificar.",
+          "pronto": "o pronto quando cita um comando, um número ou um arquivo que você consegue conferir sem perguntar ao agente."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Qual destes é um \"pronto quando\" que dá para conferir?",
+          "opcoes": [
+            "Quando o relatório estiver bonito",
+            "Quando python3 -m unittest passar inteiro",
+            "Quando o agente achar que acabou",
+            "Quando você olhar e gostar do jeito que ficou"
+          ],
+          "certa": 1,
+          "explica": "Um comando com resultado claro. Os outros dependem de gosto ou da palavra do agente.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Por que pedir o resultado em vez dos passos?",
+          "opcoes": [
+            "Porque gasta menos da assinatura",
+            "Porque o agente não aceita passos",
+            "Porque se o seu diagnóstico estiver errado, o teste mostra, e ele procura a causa certa",
+            "Porque passos só funcionam no chat"
+          ],
+          "certa": 2,
+          "explica": "Com passos, ele obedece mesmo errado. Com resultado e prova, o erro de diagnóstico aparece no teste.",
+          "ref": "passos"
+        },
+        {
+          "p": "No claude -p do bloco, para que serve --allowedTools \"Bash(python3 -m unittest*)\"?",
+          "opcoes": [
+            "Libera só o comando dos testes, que no -p seria recusado",
+            "Libera qualquer comando que o agente quiser rodar na pasta",
+            "Desliga as perguntas de edição",
+            "Faz o modelo responder mais rápido"
+          ],
+          "certa": 0,
+          "explica": "No -p não há quem aprove; sem a liberação, o comando do teste seria negado e o agente não conseguiria verificar. Editar quem libera é o accept edits.",
+          "ref": "codigo"
+        },
+        {
+          "p": "O agente disse \"pronto, corrigi\". O que você faz antes de aceitar?",
+          "opcoes": [
+            "Aceita: ele já disse que conferiu e mostrou a resposta inteira",
+            "Pergunta de novo se tem certeza",
+            "Pede para ele reescrever o pedido",
+            "Roda a prova você mesmo: o checar.py e o git diff"
+          ],
+          "certa": 3,
+          "explica": "Você confere a prova, não a promessa. É barato e pega o que passou batido.",
+          "ref": "pratica"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Três partes",
+          "texto": "Resultado, pronto quando, como verificar."
+        },
+        {
+          "t": "Resultado",
+          "texto": "Diga o que tem de ser verdade, não a linha a mudar."
+        },
+        {
+          "t": "Prova",
+          "texto": "Você roda o checar.py e olha o diff antes de aceitar."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Boas práticas: dê ao Claude uma forma de verificar (documentação oficial)",
+          "href": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "t": "Rodar o Claude Code sem sessão (claude -p)",
+          "href": "https://code.claude.com/docs/en/headless"
+        }
+      ]
+    }
+  ]
+}

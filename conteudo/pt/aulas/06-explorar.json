@@ -1,0 +1,345 @@
+{
+  "slug": "explorar",
+  "num": 6,
+  "menu": "Plano",
+  "titulo": "Explore e planeje antes de construir",
+  "titulo_curto": "Explorar e planejar",
+  "minutos": 15,
+  "lead": "Num projeto que você não conhece, mudar primeiro e entender depois sai caro. O agente pode fazer o contrário: ler tudo, escrever um inventário com diagrama e propor um plano sem tocar em nada. Você aprova o plano, e só então ele constrói. Nesta aula você faz os dois passos e confere que o modo plan não mexeu em arquivo nenhum.",
+  "objetivo": "pedir um inventário com diagrama e um plano no modo plan, e conferir que o plano não mudou nenhum arquivo.",
+  "competencias": [
+    "mapear-um-projeto",
+    "planejar-antes-de-mudar"
+  ],
+  "pecas": [
+    "plano",
+    "contexto",
+    "verificar"
+  ],
+  "aprende": [
+    {
+      "t": "O pedido de inventário: o que cada arquivo faz e como se ligam"
+    },
+    {
+      "t": "O modo plan: lê, propõe, não muda"
+    },
+    {
+      "t": "Aprovar o plano antes de deixar construir"
+    }
+  ],
+  "hero_alt": "Homem desenha um diagrama de caixas e setas numa folha grande.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Explorar, planejar, só então construir",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "explorar",
+          "titulo": "Explorar",
+          "sub": "lê tudo",
+          "icone": "lupa",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O agente abre os arquivos, segue quem chama quem, olha os dados."
+        },
+        {
+          "id": "inventario",
+          "titulo": "Inventário",
+          "sub": "INVENTARIO.md",
+          "icone": "arquivo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Cada arquivo com uma linha sobre o que faz, do mais importante ao menos, e um diagrama mermaid. Fica no projeto para a próxima sessão."
+        },
+        {
+          "id": "plano",
+          "titulo": "Plano",
+          "sub": "modo plan",
+          "icone": "lista",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "No modo plan, ele propõe os passos, os arquivos e o teste que prova. Não muda nada."
+        },
+        {
+          "id": "aprova",
+          "titulo": "Aprova?",
+          "sub": "você lê",
+          "icone": "usuario",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Você lê o plano. Faltou algo ou está grande demais? Peça para ajustar antes."
+        },
+        {
+          "id": "construir",
+          "titulo": "Construir",
+          "sub": "sai do plan",
+          "icone": "terminal",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Aprovado, troque de modo (Shift+Tab) e deixe construir, com o pronto quando do plano."
+        },
+        {
+          "id": "conferir",
+          "titulo": "Conferir",
+          "sub": "olhos novos",
+          "icone": "check",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Quem escreveu não é o melhor revisor. Uma sessão nova, que não viu a conversa, testa o que foi feito."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "explorar",
+          "para": "inventario"
+        },
+        {
+          "de": "inventario",
+          "para": "plano"
+        },
+        {
+          "de": "plano",
+          "para": "aprova"
+        },
+        {
+          "de": "aprova",
+          "para": "plano",
+          "rot": "ajusta",
+          "volta": "dir"
+        },
+        {
+          "de": "aprova",
+          "para": "construir",
+          "rot": "sim"
+        },
+        {
+          "de": "construir",
+          "para": "conferir"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "explorar",
+            "inventario"
+          ],
+          "ligar": [
+            "explorar>inventario"
+          ],
+          "titulo": "Mapa primeiro.",
+          "texto": "O inventário diz o que existe e como se liga. Você entende o projeto em dois minutos de leitura."
+        },
+        {
+          "acende": [
+            "inventario",
+            "plano"
+          ],
+          "ligar": [
+            "inventario>plano"
+          ],
+          "titulo": "Plano sem mexer.",
+          "texto": "No modo plan, ele propõe passos, arquivos e o teste. Nenhum arquivo muda."
+        },
+        {
+          "acende": [
+            "plano",
+            "aprova"
+          ],
+          "ligar": [
+            "plano>aprova",
+            "aprova>plano"
+          ],
+          "titulo": "Você decide.",
+          "texto": "Ajusta até o plano caber no que você quer."
+        },
+        {
+          "acende": [
+            "aprova",
+            "construir",
+            "conferir"
+          ],
+          "ligar": [
+            "aprova>construir",
+            "construir>conferir"
+          ],
+          "titulo": "Constrói e confere.",
+          "texto": "Fora do plan, ele constrói. Uma sessão limpa testa no fim."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O pedido de inventário",
+      "sub": "Está no kit. Repare na última linha: limita o que ele pode mudar.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula6-inventario.md (tag aula6)",
+          "icone": "arquivo",
+          "conteudo": "Crie o arquivo INVENTARIO.md com o inventário deste projeto:\n1. cada arquivo .py, do mais importante para o menos importante, com uma linha sobre o que faz;\n2. de onde vêm os dados e quem chama quem;\n3. um diagrama mermaid mostrando como as partes se ligam.\nSó crie o INVENTARIO.md; não mude nenhum outro arquivo."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Gere e confira o inventário",
+      "sub": "O checar.py confere que o INVENTARIO.md cita todos os arquivos .py e tem um diagrama.",
+      "blocos": [
+        {
+          "rot": "Terminal · o inventário",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula6 && cd padaria\nclaude -p \"$(cat ../prompts/aula6-inventario.md)\" --permission-mode acceptEdits > resposta.txt\npython3 ../checar.py aula6"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: INVENTARIO.md cita os 3 arquivos .py e tem 1 diagrama(s) mermaid</pre><p>O texto do inventário muda a cada vez; o que se confere é a forma: os 3 arquivos e o diagrama. Abra o INVENTARIO.md num editor que mostre mermaid para ver o desenho.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O plano, sem mexer em nada",
+      "sub": "O mesmo pedido de mudança, no modo plan. O checar.py tira uma foto dos arquivos antes e compara depois. Mostramos só as 12 primeiras linhas do plano.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula6-plano.md (tag aula6)",
+          "icone": "arquivo",
+          "conteudo": "Quero que o relatorio.py avise quais produtos vencem nos próximos 3 dias.\nAntes de mudar qualquer coisa: leia o projeto e me mostre o plano em passos curtos,\ncom os arquivos que você mudaria e o teste que provaria que ficou pronto."
+        },
+        {
+          "rot": "Terminal · o plano",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula6 && cd padaria\npython3 ../checar.py foto\nclaude -p \"$(cat ../prompts/aula6-plano.md)\" --permission-mode plan | head -n 12\npython3 ../checar.py intacto"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: foto de 9 arquivos guardada em .foto-checar.json\nLi o projeto e não mudei nada. Antes do plano, um aviso: **hoje 2 dos 6 testes falham.** A função `pedidos.vencido` está invertida: em `pedidos.py:19` ela compara `validade &gt; hoje`, então responde \"vencido\" para o que vence amanhã e \"não vencido\" para o que venceu ontem. Por isso o plano não usa essa função.\n\n## Plano\n\n1. **`estoque.py`**: criar a função `vencendo(produtos, dias=3, hoje=None)`. Ela devolve os produtos que vencem de hoje até daqui a 3 dias, com os dois dias incluídos, em ordem de validade. A data de \"hoje\" pode ser passada pelo teste, como `pedidos.vencido` já permite, então o teste não depende da data real.\n2. **`relatorio.py`**: depois das linhas \"Repor\", imprimir uma linha por produto: `Vence em breve: Sonho (validade 03/01)`.\n3. **`testes/test_estoque.py`** (arquivo novo): os testes com uma data de \"hoje\" fixa.\n\n**Arquivos que eu mudaria:** `estoque.py`, `relatorio.py` e `testes/test_estoque.py` (novo).\n\n## O teste que prova que ficou pronto\n\nOK: nenhum arquivo mudou desde a foto (9 arquivos)</pre><p>O plano muda a cada vez (é o modelo escrevendo) e pode citar o erro de validade da aula 5, que nesta tag ainda está lá. O que não muda: <code>OK: nenhum arquivo mudou desde a foto</code>.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: mapa e plano",
+      "sub": "Dentro de fundamentos-kit/padaria.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Inventário",
+          "min": "6 min",
+          "texto": "Rode o bloco Gere e confira o inventário e abra o INVENTARIO.md.",
+          "pronto": "o checar.py responde <code>OK: INVENTARIO.md cita os 3 arquivos .py e tem 1 diagrama(s) mermaid</code> (ou mais diagramas)."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Plano no modo plan",
+          "min": "6 min",
+          "texto": "Rode o bloco O plano. Depois, abra <code>claude</code>, entre no modo plan com Shift+Tab (ou <code>/plan</code>), peça outro plano seu e saia com <code>/exit</code>.",
+          "pronto": "<code>python3 ../checar.py intacto</code> responde <code>OK: nenhum arquivo mudou desde a foto</code> depois dos dois planos."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · Olhos novos",
+          "min": "5 min",
+          "texto": "Numa sessão nova (<code>/clear</code>), peça: \"Leia o INVENTARIO.md e confira com os arquivos se tem algo errado ou faltando.\"",
+          "pronto": "a resposta cita pelo menos um arquivo e diz se o inventário bate ou o que corrigir."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "O que o modo plan faz?",
+          "opcoes": [
+            "Lê e propõe um plano, sem mudar arquivo",
+            "Executa o plano mais rápido",
+            "Muda os arquivos primeiro e depois explica o que fez",
+            "Só funciona com o Opus"
+          ],
+          "certa": 0,
+          "explica": "Plan só lê e planeja. Construir é depois, em outro modo.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Para que serve guardar o inventário num arquivo do projeto?",
+          "opcoes": [
+            "Para o git ficar maior",
+            "Para a próxima sessão entender o projeto sem reler tudo",
+            "Porque sem ele o agente não consegue ler nenhum arquivo do projeto",
+            "Para substituir os testes"
+          ],
+          "certa": 1,
+          "explica": "O inventário é um mapa reaproveitável. Não substitui teste; economiza leitura.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Como provar que o plano não mexeu em nada?",
+          "opcoes": [
+            "Perguntar ao agente se ele mudou algo",
+            "Olhar o rodapé da sessão",
+            "Contar as linhas do plano",
+            "Comparar os arquivos com uma foto de antes (checar.py intacto)"
+          ],
+          "certa": 3,
+          "explica": "A prova é comparar os arquivos (a foto do checar.py, ou o git status), não a palavra do agente.",
+          "ref": "codigo"
+        },
+        {
+          "p": "Por que testar com uma sessão nova no fim?",
+          "opcoes": [
+            "Porque a sessão velha ficou sem bateria",
+            "Porque é obrigatório no modo plan",
+            "Porque quem não viu a conversa não é levado pelo raciocínio de quem escreveu",
+            "Porque a sessão nova usa um modelo melhor"
+          ],
+          "certa": 2,
+          "explica": "Olhos novos pegam o que o autor dá como óbvio. A documentação oficial recomenda revisar com quem não escreveu.",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Inventário",
+          "texto": "Cada arquivo, como se ligam, um diagrama. Fica no projeto."
+        },
+        {
+          "t": "Plan",
+          "texto": "Lê e propõe; você aprova antes de construir."
+        },
+        {
+          "t": "Olhos novos",
+          "texto": "Uma sessão limpa confere o que foi feito."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Modo plan (documentação oficial)",
+          "href": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "t": "Fluxos comuns: entender um projeto novo",
+          "href": "https://code.claude.com/docs/en/common-workflows"
+        }
+      ]
+    }
+  ]
+}

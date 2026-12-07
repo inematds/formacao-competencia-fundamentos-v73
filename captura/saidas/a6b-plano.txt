@@ -1,0 +1,14 @@
+OK: foto de 9 arquivos guardada em .foto-checar.json
+Li o projeto e não mudei nada. Antes do plano, um aviso: **hoje 2 dos 6 testes falham.** A função `pedidos.vencido` está invertida: em `pedidos.py:19` ela compara `validade > hoje`, então responde "vencido" para o que vence amanhã e "não vencido" para o que venceu ontem. Por isso o plano não usa essa função.
+
+## Plano
+
+1. **`estoque.py`**: criar a função `vencendo(produtos, dias=3, hoje=None)`. Ela devolve os produtos que vencem de hoje até daqui a 3 dias, com os dois dias incluídos, em ordem de validade. A data de "hoje" pode ser passada pelo teste, como `pedidos.vencido` já permite, então o teste não depende da data real.
+2. **`relatorio.py`**: depois das linhas "Repor", imprimir uma linha por produto: `Vence em breve: Sonho (validade 03/01)`.
+3. **`testes/test_estoque.py`** (arquivo novo): os testes com uma data de "hoje" fixa.
+
+**Arquivos que eu mudaria:** `estoque.py`, `relatorio.py` e `testes/test_estoque.py` (novo).
+
+## O teste que prova que ficou pronto
+
+OK: nenhum arquivo mudou desde a foto (9 arquivos)

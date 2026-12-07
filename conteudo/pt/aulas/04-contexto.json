@@ -1,0 +1,400 @@
+{
+  "slug": "contexto",
+  "num": 4,
+  "menu": "Contexto",
+  "titulo": "Contexto é bateria: uma tarefa por sessão",
+  "titulo_curto": "Contexto e sessões",
+  "minutos": 12,
+  "lead": "Tudo o que o agente lê numa sessão fica na janela de contexto: seus pedidos, os arquivos abertos, a saída dos comandos. Ela tem tamanho, e quanto mais cheia de assunto velho, mais fácil ele se confundir. Nesta aula você aprende a ver o que ocupa a janela, começar limpo a cada tarefa e voltar a uma sessão pelo nome.",
+  "objetivo": "trabalhar uma tarefa por sessão: ver o contexto com /context, começar limpo com /clear e voltar a uma sessão pelo nome.",
+  "competencias": [
+    "gerir-o-contexto",
+    "organizar-sessoes"
+  ],
+  "pecas": [
+    "contexto",
+    "loop"
+  ],
+  "aprende": [
+    {
+      "t": "O que enche a janela e como ver isso com /context"
+    },
+    {
+      "t": "Quando usar /clear e quando usar /compact"
+    },
+    {
+      "t": "Dar nome à sessão e voltar a ela depois"
+    }
+  ],
+  "hero_alt": "Mulher mostra o celular com a barra de bateria pela metade.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "Uma sessão, uma tarefa",
+      "sub": "Clique em Próximo passo.",
+      "nos": [
+        {
+          "id": "nova",
+          "titulo": "Sessão",
+          "sub": "claude -n nome",
+          "icone": "play",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Abra com nome: <code>claude -n estoque</code>. O nome aparece no seletor de sessões."
+        },
+        {
+          "id": "tarefa",
+          "titulo": "Tarefa",
+          "sub": "uma só",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Um assunto por sessão. Misturar o conserto do relatório com a ideia de promoção enche a janela de coisas que não se ajudam."
+        },
+        {
+          "id": "ver",
+          "titulo": "/context",
+          "sub": "o que ocupa",
+          "icone": "grafico",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Mostra o que está ocupando a janela, por categoria: instruções, ferramentas, arquivos de memória, conversa."
+        },
+        {
+          "id": "longa",
+          "titulo": "Longa?",
+          "sub": "mesma tarefa",
+          "icone": "relogio",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "A tarefa continua, mas a conversa cresceu: <code>/compact</code> resume o que passou e libera espaço. O Claude Code também compacta sozinho perto do limite."
+        },
+        {
+          "id": "outra",
+          "titulo": "Outra?",
+          "sub": "tarefa nova",
+          "icone": "seta",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Acabou e vem outro assunto: <code>/clear</code> começa limpo, mantendo a memória do projeto (o CLAUDE.md)."
+        },
+        {
+          "id": "volta",
+          "titulo": "Voltar",
+          "sub": "--resume",
+          "icone": "voltar",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Fechou com <code>/exit</code>? <code>claude --resume estoque</code> reabre a conversa de onde parou."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "nova",
+          "para": "tarefa"
+        },
+        {
+          "de": "tarefa",
+          "para": "ver"
+        },
+        {
+          "de": "ver",
+          "para": "longa"
+        },
+        {
+          "de": "longa",
+          "para": "tarefa",
+          "rot": "resumo"
+        },
+        {
+          "de": "tarefa",
+          "para": "outra",
+          "rot": "fim"
+        },
+        {
+          "de": "outra",
+          "para": "nova",
+          "rot": "clear"
+        },
+        {
+          "de": "volta",
+          "para": "tarefa",
+          "rot": "volta"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "nova",
+            "tarefa"
+          ],
+          "ligar": [
+            "nova>tarefa"
+          ],
+          "titulo": "Abra com nome.",
+          "texto": "<code>claude -n estoque</code> e uma tarefa só: entender a função que lista o que repor."
+        },
+        {
+          "acende": [
+            "tarefa",
+            "ver"
+          ],
+          "ligar": [
+            "tarefa>ver"
+          ],
+          "titulo": "Olhe a bateria.",
+          "texto": "<code>/context</code> mostra o que ocupa a janela. Arquivo grande lido à toa aparece ali."
+        },
+        {
+          "acende": [
+            "ver",
+            "longa",
+            "tarefa"
+          ],
+          "ligar": [
+            "ver>longa",
+            "longa>tarefa"
+          ],
+          "titulo": "Mesma tarefa, conversa longa.",
+          "texto": "<code>/compact</code> troca o histórico por um resumo e você segue no mesmo assunto."
+        },
+        {
+          "acende": [
+            "tarefa",
+            "outra",
+            "nova"
+          ],
+          "ligar": [
+            "tarefa>outra",
+            "outra>nova"
+          ],
+          "titulo": "Assunto novo, sessão limpa.",
+          "texto": "<code>/clear</code> zera a conversa. A memória do projeto continua."
+        },
+        {
+          "acende": [
+            "volta",
+            "tarefa"
+          ],
+          "ligar": [
+            "volta>tarefa"
+          ],
+          "titulo": "Voltar depois.",
+          "texto": "<code>claude --resume estoque</code> reabre a conversa com o nome que você deu."
+        }
+      ]
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Os atalhos de todo dia",
+      "sub": "A base que você usa em toda sessão. Clique em cada um.",
+      "nos": [
+        {
+          "titulo": "@arquivo",
+          "sub": "aponta",
+          "icone": "arquivo",
+          "detalhe": "Digite <code>@</code> e o começo do nome: o arquivo entra no pedido. Ex.: <code>@estoque.py o que a função acabando faz?</code>"
+        },
+        {
+          "titulo": "!comando",
+          "sub": "roda você",
+          "icone": "terminal",
+          "detalhe": "<code>! git status</code> roda o comando direto, sem passar pelo Claude, e a saída entra na conversa."
+        },
+        {
+          "titulo": "Esc",
+          "sub": "para",
+          "icone": "x",
+          "detalhe": "Interrompe o que ele está fazendo, guardando o que já fez, para você corrigir o rumo."
+        },
+        {
+          "titulo": "Esc Esc",
+          "sub": "volta",
+          "icone": "voltar",
+          "detalhe": "Com a caixa de texto vazia, abre o menu de voltar a um ponto anterior (o mesmo que <code>/rewind</code>), desfazendo as edições do Claude."
+        },
+        {
+          "titulo": "Shift+Tab",
+          "sub": "modo",
+          "icone": "portao",
+          "detalhe": "Troca o modo de permissão (aula 3)."
+        }
+      ]
+    },
+    {
+      "tipo": "simterm",
+      "titulo": "Ensaie a rotina de uma sessão",
+      "sub": "Simulação: os comandos são os de verdade; as respostas aqui são só um lembrete do que cada um faz.",
+      "janela": "Claude Code · simulação",
+      "sistema": "linux",
+      "inicio": "/home/ana/fundamentos-kit/padaria",
+      "sufixo": "$",
+      "missoes": [
+        {
+          "pede": "Abra o Claude Code com a sessão chamada <code>estoque</code>.",
+          "aceita": [
+            "claude -n estoque",
+            "claude --name estoque"
+          ],
+          "saida": "(sessão estoque aberta)",
+          "explica": "Nome dado na abertura: fica fácil achar depois."
+        },
+        {
+          "pede": "Veja o que ocupa a janela de contexto.",
+          "aceita": [
+            "/context"
+          ],
+          "saida": "(painel por categoria: instruções, ferramentas, memória, conversa)",
+          "explica": "No seu terminal, o painel mostra os números reais da sua sessão."
+        },
+        {
+          "pede": "Troque o nome da sessão para <code>estoque-acabando</code>.",
+          "aceita": [
+            "/rename estoque-acabando"
+          ],
+          "saida": "(nome trocado no rodapé)",
+          "explica": "Útil quando a tarefa ficou mais clara no meio do caminho."
+        },
+        {
+          "pede": "Feche a sessão.",
+          "aceita": [
+            "/exit",
+            "/quit"
+          ],
+          "saida": "",
+          "explica": "A conversa fica guardada."
+        },
+        {
+          "pede": "Reabra a sessão pelo nome.",
+          "aceita": [
+            "claude --resume estoque-acabando",
+            "claude -r estoque-acabando"
+          ],
+          "saida": "(conversa de volta, do ponto em que parou)",
+          "explica": "Pelo nome, sem procurar no meio de todas."
+        }
+      ],
+      "fim": "Essa é a rotina: nome, uma tarefa, olhar a bateria, fechar, voltar.",
+      "legenda": "Simulação. As linhas entre parênteses descrevem o que aparece; não são a saída real."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O roteiro no kit",
+      "sub": "O mesmo roteiro, para seguir no terminal de verdade, dentro de padaria/.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula4-sessao.md (tag aula4)",
+          "icone": "arquivo",
+          "conteudo": "# Uma tarefa por sessão (cole no terminal, um passo por vez)\nclaude -n estoque                 # abre a sessão já com nome\n/context                          # veja o que ocupa a janela\nLeia estoque.py e diga em uma frase o que a função acabando faz.\n/rename estoque-acabando          # muda o nome no meio da sessão\n/exit                             # fecha\nclaude --resume estoque-acabando  # volta exatamente de onde parou\n/clear                            # tarefa nova? começa limpo"
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: a rotina de verdade",
+      "sub": "No seu terminal, dentro de fundamentos-kit/padaria.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Sessão com nome",
+          "min": "8 min",
+          "texto": "Siga o roteiro do kit até o <code>/exit</code>. Na pergunta, use <code>@estoque.py</code>.",
+          "pronto": "<code>claude --resume estoque-acabando</code> reabre a conversa e a sua pergunta sobre a função acabando está lá."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Antes e depois do /clear",
+          "min": "4 min",
+          "texto": "Na sessão reaberta, rode <code>/context</code>, depois <code>/clear</code> e <code>/context</code> de novo.",
+          "pronto": "a parte da conversa no segundo <code>/context</code> é bem menor que no primeiro."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Você terminou de consertar o relatório e agora quer pensar na promoção de Natal. O que fazer?",
+          "opcoes": [
+            "Seguir na mesma sessão, para ele lembrar de tudo",
+            "/clear e começar o assunto novo limpo",
+            "/compact para resumir o conserto",
+            "Abrir a sessão na pasta pessoal"
+          ],
+          "certa": 1,
+          "explica": "Assunto novo, sessão limpa. O /compact serve para continuar a MESMA tarefa com uma conversa longa.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Para que serve o /context?",
+          "opcoes": [
+            "Mostrar o que está ocupando a janela de contexto",
+            "Apagar a conversa",
+            "Trocar o modelo",
+            "Salvar a sessão com nome"
+          ],
+          "certa": 0,
+          "explica": "Ele mostra por categoria o que enche a janela. Apagar é /clear; nome é -n ou /rename.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "O Claude editou três arquivos e você não gostou. Qual atalho volta a um ponto anterior?",
+          "opcoes": [
+            "Shift+Tab",
+            "!git status",
+            "Ctrl+C duas vezes seguidas, bem rápido, no meio da resposta",
+            "Esc Esc com a caixa de texto vazia"
+          ],
+          "certa": 3,
+          "explica": "Esc Esc (ou /rewind) abre o menu de voltar e desfaz as edições do Claude. Shift+Tab só troca o modo.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Ontem você fechou a sessão estoque-acabando. Como voltar a ela?",
+          "opcoes": [
+            "claude -n estoque-acabando",
+            "/clear estoque-acabando",
+            "claude --resume estoque-acabando",
+            "Não dá: sessão fechada é apagada para liberar espaço"
+          ],
+          "certa": 2,
+          "explica": "--resume reabre pelo nome. O -n cria uma sessão nova com aquele nome.",
+          "ref": "simterm"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Bateria",
+          "texto": "A janela de contexto é finita; <code>/context</code> mostra o que ocupa."
+        },
+        {
+          "t": "Uma tarefa",
+          "texto": "Mesma tarefa longa: <code>/compact</code>. Tarefa nova: <code>/clear</code>."
+        },
+        {
+          "t": "Nome",
+          "texto": "<code>claude -n</code>, <code>/rename</code> e <code>claude --resume</code> para voltar."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Comandos de barra: /context, /clear, /compact, /rewind (documentação oficial)",
+          "href": "https://code.claude.com/docs/en/commands"
+        },
+        {
+          "t": "Atalhos do modo interativo",
+          "href": "https://code.claude.com/docs/en/interactive-mode"
+        }
+      ]
+    }
+  ]
+}

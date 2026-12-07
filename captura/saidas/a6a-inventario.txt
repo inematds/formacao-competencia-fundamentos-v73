@@ -1,0 +1,1 @@
+OK: INVENTARIO.md cita os 3 arquivos .py e tem 1 diagrama(s) mermaid

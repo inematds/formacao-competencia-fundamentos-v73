@@ -1,0 +1,408 @@
+{
+  "slug": "agente-que-faz",
+  "num": 1,
+  "menu": "Agente",
+  "titulo": "Mesmo cérebro, outras mãos: do chat ao agente que faz",
+  "titulo_curto": "O agente que faz",
+  "minutos": 12,
+  "lead": "No chat, você pergunta, copia a resposta, cola no arquivo, roda, copia o erro e cola de volta. Quem leva o texto de um lado para o outro é você. No Claude Code, o mesmo modelo ganha mãos: abre os arquivos, muda, roda o teste e confere. O que muda não é a inteligência, é o acesso.",
+  "objetivo": "escolher entre chat, cowork e code para uma tarefa e reconhecer as três fases do agente: reunir contexto, agir e verificar.",
+  "competencias": [
+    "escolher-a-ferramenta",
+    "ler-o-loop-do-agente"
+  ],
+  "pecas": [
+    "pedido",
+    "pasta",
+    "permissoes",
+    "contexto",
+    "loop",
+    "ferramentas",
+    "plano",
+    "verificar",
+    "cli"
+  ],
+  "aprende": [
+    {
+      "t": "Por que no chat você é o carteiro e no Claude Code não"
+    },
+    {
+      "t": "As três fases que todo agente repete até ficar pronto"
+    },
+    {
+      "t": "Quando usar chat, cowork ou code"
+    }
+  ],
+  "hero_alt": "Homem solta o mouse enquanto as janelas de arquivos se organizam sozinhas na tela.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O loop do agente",
+      "sub": "Clique em Próximo passo. É o mesmo caminho para consertar um erro ou criar um comando novo.",
+      "nos": [
+        {
+          "id": "pedido",
+          "titulo": "Pedido",
+          "sub": "o que você quer",
+          "icone": "chat",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "Você diz o resultado e quando ele está pronto. O agente não adivinha o que você não escreveu."
+        },
+        {
+          "id": "contexto",
+          "titulo": "Contexto",
+          "sub": "lê e busca",
+          "icone": "lupa",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Fase 1, reunir contexto: abre os arquivos, procura nomes, olha a estrutura da pasta."
+        },
+        {
+          "id": "agir",
+          "titulo": "Agir",
+          "sub": "muda e roda",
+          "icone": "terminal",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "Fase 2, agir: edita arquivos e roda comandos no terminal."
+        },
+        {
+          "id": "verificar",
+          "titulo": "Verificar",
+          "sub": "testa",
+          "icone": "check",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "Fase 3, verificar: roda o teste, o build ou o próprio comando e lê o resultado."
+        },
+        {
+          "id": "ok",
+          "titulo": "Pronto?",
+          "sub": "confere",
+          "icone": "alvo",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Compara o resultado com o pronto do pedido. Não bateu: volta ao contexto com o que aprendeu."
+        },
+        {
+          "id": "fim",
+          "titulo": "Entrega",
+          "sub": "com prova",
+          "icone": "lista",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "Só aqui ele diz que terminou, mostrando a prova: o teste que passou, a saída do comando."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "pedido",
+          "para": "contexto"
+        },
+        {
+          "de": "contexto",
+          "para": "agir"
+        },
+        {
+          "de": "agir",
+          "para": "verificar"
+        },
+        {
+          "de": "verificar",
+          "para": "ok"
+        },
+        {
+          "de": "ok",
+          "para": "contexto",
+          "rot": "não"
+        },
+        {
+          "de": "ok",
+          "para": "fim",
+          "rot": "sim"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "pedido",
+            "contexto"
+          ],
+          "ligar": [
+            "pedido>contexto"
+          ],
+          "titulo": "Lê primeiro.",
+          "texto": "\"Os testes da padaria falham.\" Antes de mexer, ele abre os arquivos e roda os testes para ver o erro."
+        },
+        {
+          "acende": [
+            "contexto",
+            "agir"
+          ],
+          "ligar": [
+            "contexto>agir"
+          ],
+          "titulo": "Age.",
+          "texto": "Acha a linha errada e muda. No chat, essa parte seria você copiando e colando."
+        },
+        {
+          "acende": [
+            "agir",
+            "verificar",
+            "ok"
+          ],
+          "ligar": [
+            "agir>verificar",
+            "verificar>ok"
+          ],
+          "titulo": "Confere.",
+          "texto": "Roda os testes de novo. Ainda falha um? Volta ao contexto com o erro novo na mão."
+        },
+        {
+          "acende": [
+            "ok",
+            "contexto"
+          ],
+          "ligar": [
+            "ok>contexto"
+          ],
+          "titulo": "De novo.",
+          "texto": "O loop repete até o pronto ser verdade. É a fase que o chat não tem: ele não roda nada."
+        },
+        {
+          "acende": [
+            "ok",
+            "fim"
+          ],
+          "ligar": [
+            "ok>fim"
+          ],
+          "titulo": "Entrega com prova.",
+          "texto": "\"6 testes passaram.\" Você confere a prova, não a promessa."
+        }
+      ]
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Chat, cowork ou code?",
+      "sub": "Mesmo modelo, três lugares. Clique em cada um.",
+      "nos": [
+        {
+          "titulo": "Chat",
+          "sub": "conversa",
+          "icone": "chat",
+          "detalhe": "Pensar, rascunhar, tirar dúvida, decidir. Não mexe em arquivo do seu computador: o que ele escreve, você leva."
+        },
+        {
+          "titulo": "Cowork",
+          "sub": "pastas",
+          "icone": "pasta",
+          "detalhe": "No app do Claude, sem terminal: trabalha com os arquivos de uma pasta que você escolhe (documentos, planilhas, resumos). Bom para tarefa de escritório em várias etapas."
+        },
+        {
+          "titulo": "Code",
+          "sub": "terminal",
+          "icone": "terminal",
+          "forte": true,
+          "detalhe": "O Claude Code: lê o projeto, edita vários arquivos, roda comandos e testes e mostra tudo o que fez. É o caminho para programa, conserto, automação. É o deste curso."
+        }
+      ],
+      "legenda": "A pergunta é: a tarefa termina numa conversa, em documentos numa pasta ou num programa que precisa rodar?"
+    },
+    {
+      "tipo": "passos",
+      "titulo": "As mãos do agente",
+      "sub": "As ferramentas por dentro do Claude Code. Saber o nome deixa o pedido mais preciso.",
+      "passos": [
+        {
+          "titulo": "Ler",
+          "sub": "ver o projeto",
+          "texto": [
+            "<code>Read</code> abre um arquivo; <code>Glob</code> acha arquivos pelo nome; <code>Grep</code> procura um texto dentro deles."
+          ]
+        },
+        {
+          "titulo": "Mudar",
+          "sub": "escrever",
+          "texto": [
+            "<code>Edit</code> troca um trecho de um arquivo; <code>Write</code> cria ou reescreve um arquivo inteiro."
+          ]
+        },
+        {
+          "titulo": "Rodar",
+          "sub": "o terminal",
+          "texto": [
+            "<code>Bash</code> roda um comando: o teste, o programa, o git. No Windows sem Git Bash, o papel é do <code>PowerShell</code>."
+          ]
+        },
+        {
+          "titulo": "Organizar",
+          "sub": "e delegar",
+          "texto": [
+            "<code>Agent</code> chama um ajudante com contexto próprio; <code>EnterPlanMode</code> entra no modo de planejar; <code>AskUserQuestion</code> faz perguntas para você escolher. A lista muda a cada versão: a atual está na documentação oficial (link no fim)."
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "O modelo das suas tarefas",
+      "sub": "Uma tarefa por linha: número, tarefa, onde fazer e o porquê. Este é o arquivo do kit; troque pelos seus exemplos.",
+      "blocos": [
+        {
+          "rot": "Arquivo · prompts/aula1-tarefas.md (tag aula1)",
+          "icone": "arquivo",
+          "conteudo": "# Minhas tarefas: chat, cowork ou code? Uma por linha, numeradas:\n# número | tarefa | chat, cowork ou code | porque ...   (troque os exemplos pelas suas)\n1 | Pensar em três nomes para a promoção de Natal | chat | porque é conversa e não mexe em arquivo\n2 | Juntar as 40 notas fiscais da pasta num resumo por mês | cowork | porque são documentos numa pasta, sem programa\n3 | Achar por que o relatório da padaria soma errado | code | porque precisa ler o código e rodar os testes\n4 | Criar um comando que mostra o estoque no terminal | code | porque é um programa novo, com teste"
+        }
+      ]
+    },
+    {
+      "tipo": "conferidor",
+      "titulo": "Confira as suas tarefas",
+      "sub": "Cole as suas linhas (ou carregue o .txt). A página confere a forma: número, uma só escolha entre chat, cowork e code, e um porquê com pelo menos 8 letras. Se a escolha faz sentido, quem julga é você.",
+      "arquivo": "minhas-tarefas.txt",
+      "rot": "Cole aqui as suas tarefas (uma por linha):",
+      "modelo": "1 | tarefa | chat, cowork ou code | porque ...\n2 | ...\n3 | ...\n4 | ...",
+      "regras": [
+        {
+          "tipo": "planos",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "tipo": "cada_plano",
+          "grupos": [
+            {
+              "rot": "chat, cowork ou code",
+              "termos": [
+                "chat",
+                "cowork",
+                "code / claude code"
+              ],
+              "um_so": true,
+              "variar": 2
+            },
+            {
+              "rot": "o porquê",
+              "termos": [
+                "porque / because / porque"
+              ],
+              "min": 8
+            }
+          ]
+        }
+      ],
+      "ok": "OK: {n} tarefas classificadas",
+      "exemplo": "1 | Pensar em três nomes para a promoção de Natal | chat | porque é conversa e não mexe em arquivo\n2 | Juntar as 40 notas fiscais da pasta num resumo por mês | cowork | porque são documentos numa pasta\n3 | Achar por que o relatório da padaria soma errado | code | porque precisa ler o código e rodar os testes\n4 | Criar um comando que mostra o estoque no terminal | code | porque é um programa novo, com teste",
+      "exemplo_errado": "1 | Nomes para a promoção | chat\n2 | Resumo das notas fiscais | cowork ou code | porque sim\n3 | Consertar o relatório | code | porque precisa rodar o teste"
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: onde cada tarefa mora",
+      "sub": "Sem terminal ainda: só pensar e escrever.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · Quatro tarefas suas",
+          "min": "10 min",
+          "texto": "Escreva quatro tarefas reais da sua semana no formato do modelo, com pelo menos duas escolhas diferentes, e cole no conferidor acima.",
+          "pronto": "o conferidor responde <code>OK: 4 tarefas classificadas</code> (ou mais)."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · A fase que falta",
+          "min": "5 min",
+          "texto": "Pegue a tarefa que você marcou como code e escreva, numa linha, como o agente vai verificar que terminou (qual teste, qual comando, o que você vai ver).",
+          "pronto": "a linha cita uma coisa que dá para rodar ou olhar, não \"ficar bom\"."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "O que o Claude Code tem que o chat não tem?",
+          "opcoes": [
+            "Um modelo mais inteligente que o do chat",
+            "Uma memória maior de todas as conversas que você já teve com ele",
+            "Acesso: lê, muda e roda coisas no seu computador",
+            "Respostas mais curtas e diretas"
+          ],
+          "certa": 2,
+          "explica": "É o mesmo cérebro com outras mãos. O erro comum é achar que o modelo é outro; a diferença está nas ferramentas que ele pode usar.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Qual fase do loop o chat não faz por você?",
+          "opcoes": [
+            "Verificar rodando o teste",
+            "Ler o pedido",
+            "Escrever uma resposta",
+            "Sugerir uma mudança no texto que você colou"
+          ],
+          "certa": 0,
+          "explica": "O chat escreve e sugere, mas não roda nada no seu computador; quem testa é você. No Claude Code o próprio agente roda e lê o resultado.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Juntar 40 notas fiscais de uma pasta num resumo mensal, sem programa nenhum. Onde é mais natural?",
+          "opcoes": [
+            "Chat, colando nota por nota",
+            "Cowork, apontando a pasta",
+            "Code, criando um programa novo",
+            "Nenhum dos três consegue"
+          ],
+          "certa": 1,
+          "explica": "São documentos numa pasta, sem código: o cowork trabalha com os arquivos da pasta. Colar 40 notas no chat é você virando carteiro de novo.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "O loop termina quando…",
+          "opcoes": [
+            "o agente acha que ficou bom",
+            "a janela de contexto enche e ele precisa parar no meio",
+            "o pronto do pedido é verdade e há prova",
+            "você para de responder"
+          ],
+          "certa": 2,
+          "explica": "Sem um pronto conferível, o agente para quando parece bom. Com ele, para quando a prova bate (aula 5).",
+          "ref": "fluxo"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Mesmo cérebro",
+          "texto": "O modelo é o mesmo do chat; o Claude Code dá a ele mãos no seu computador."
+        },
+        {
+          "t": "Três fases",
+          "texto": "Reunir contexto, agir, verificar, e de novo até o pronto ser verdade."
+        },
+        {
+          "t": "Lugar certo",
+          "texto": "Conversa no chat, documentos de uma pasta no cowork, programa no code."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Como o Claude Code funciona (o loop, documentação oficial)",
+          "href": "https://code.claude.com/docs/en/how-claude-code-works"
+        },
+        {
+          "t": "Lista atual das ferramentas internas",
+          "href": "https://code.claude.com/docs/en/tools-reference"
+        }
+      ]
+    }
+  ]
+}

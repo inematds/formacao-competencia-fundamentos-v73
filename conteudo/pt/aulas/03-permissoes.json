@@ -1,0 +1,397 @@
+{
+  "slug": "permissoes",
+  "num": 3,
+  "menu": "Permissões",
+  "titulo": "Permissões: o que roda sozinho, o que pergunta, o que é recusado",
+  "titulo_curto": "Permissões",
+  "minutos": 15,
+  "lead": "Um agente que roda comandos precisa de portão. O Claude Code tem dois: o modo de permissão, que decide o que roda sem perguntar, e as regras deny, que recusam sempre, em qualquer modo. Nesta aula você troca de modo, trava o arquivo da chave e vê o agente recusar a leitura. E entende por que o atalho que desliga tudo não serve para o dia a dia.",
+  "objetivo": "escolher o modo de permissão para cada tarefa e travar com uma regra deny o arquivo que o agente nunca deve ler.",
+  "competencias": [
+    "escolher-o-modo-de-permissao",
+    "travar-arquivo-sensivel"
+  ],
+  "pecas": [
+    "permissoes",
+    "ferramentas"
+  ],
+  "aprende": [
+    {
+      "t": "Os modos, do mais cuidadoso ao mais solto, e o Shift+Tab"
+    },
+    {
+      "t": "Uma regra deny que vale em qualquer modo"
+    },
+    {
+      "t": "Por que o modo que pula tudo é só para máquina isolada"
+    }
+  ],
+  "hero_alt": "Mão aperta o botão verde de aprovar numa caixa de controle preta.",
+  "secoes": [
+    {
+      "tipo": "fluxo",
+      "titulo": "O caminho de cada ação",
+      "sub": "Toda vez que o agente quer ler, mudar ou rodar algo, passa por aqui.",
+      "nos": [
+        {
+          "id": "acao",
+          "titulo": "Ação",
+          "sub": "ler, editar, rodar",
+          "icone": "terminal",
+          "col": 1,
+          "lin": 1,
+          "detalhe": "O agente quer usar uma ferramenta: ler um arquivo, editar, rodar um comando."
+        },
+        {
+          "id": "deny",
+          "titulo": "Deny?",
+          "sub": "regra que recusa",
+          "icone": "cadeado",
+          "col": 2,
+          "lin": 1,
+          "detalhe": "Primeiro as regras <code>deny</code> do settings.json. Casou: recusa, em qualquer modo."
+        },
+        {
+          "id": "recusa",
+          "titulo": "Recusa",
+          "sub": "não roda",
+          "icone": "x",
+          "col": 3,
+          "lin": 1,
+          "detalhe": "A ação não acontece e o agente fica sabendo. Ele deve dizer que não conseguiu, não inventar."
+        },
+        {
+          "id": "modo",
+          "titulo": "Modo",
+          "sub": "Shift+Tab",
+          "icone": "portao",
+          "col": 2,
+          "lin": 2,
+          "detalhe": "Sem regra deny, quem decide é o modo da sessão."
+        },
+        {
+          "id": "pergunta",
+          "titulo": "Pergunta",
+          "sub": "você aprova",
+          "icone": "usuario",
+          "col": 1,
+          "lin": 2,
+          "detalhe": "No modo Manual, editar e rodar comando pedem a sua aprovação. Ler dentro da pasta não pede."
+        },
+        {
+          "id": "age",
+          "titulo": "Age",
+          "sub": "sem perguntar",
+          "icone": "check",
+          "col": 3,
+          "lin": 2,
+          "detalhe": "No accept edits, editar e comandos simples de arquivo (mkdir, mv, cp) passam direto."
+        },
+        {
+          "id": "auto",
+          "titulo": "Auto",
+          "sub": "confere antes",
+          "icone": "escudo",
+          "col": 2,
+          "lin": 3,
+          "detalhe": "No auto, um segundo modelo revisa cada ação e bloqueia o que parece arriscado ou fora do pedido. Reduz as perguntas, não garante segurança."
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "acao",
+          "para": "deny"
+        },
+        {
+          "de": "deny",
+          "para": "recusa",
+          "rot": "sim"
+        },
+        {
+          "de": "deny",
+          "para": "modo",
+          "rot": "não"
+        },
+        {
+          "de": "modo",
+          "para": "pergunta",
+          "rot": "manual"
+        },
+        {
+          "de": "modo",
+          "para": "age",
+          "rot": "edits"
+        },
+        {
+          "de": "modo",
+          "para": "auto"
+        },
+        {
+          "de": "auto",
+          "para": "age",
+          "rot": "ok"
+        }
+      ],
+      "passos": [
+        {
+          "acende": [
+            "acao",
+            "deny",
+            "recusa"
+          ],
+          "ligar": [
+            "acao>deny",
+            "deny>recusa"
+          ],
+          "titulo": "Deny primeiro.",
+          "texto": "\"Leia o .env.\" A regra <code>Read(./.env)</code> casa: recusado, seja qual for o modo."
+        },
+        {
+          "acende": [
+            "acao",
+            "deny",
+            "modo",
+            "pergunta"
+          ],
+          "ligar": [
+            "acao>deny",
+            "deny>modo",
+            "modo>pergunta"
+          ],
+          "titulo": "Manual pergunta.",
+          "texto": "\"Rode os testes.\" Sem regra, no modo Manual, aparece o pedido de aprovação."
+        },
+        {
+          "acende": [
+            "modo",
+            "age"
+          ],
+          "ligar": [
+            "modo>age"
+          ],
+          "titulo": "Accept edits age.",
+          "texto": "Editar arquivo passa direto. Bom quando você vai revisar a mudança depois."
+        },
+        {
+          "acende": [
+            "modo",
+            "auto",
+            "age"
+          ],
+          "ligar": [
+            "modo>auto",
+            "auto>age"
+          ],
+          "titulo": "Auto confere.",
+          "texto": "Um revisor automático olha cada ação antes. É o modo em que o terminal começa nas versões atuais."
+        }
+      ]
+    },
+    {
+      "tipo": "diagrama",
+      "titulo": "Os modos, do mais cuidadoso ao mais solto",
+      "sub": "Shift+Tab troca durante a sessão; o rodapé mostra o modo atual. Clique em cada um.",
+      "estilo": "escada",
+      "nos": [
+        {
+          "titulo": "Plan",
+          "sub": "só lê",
+          "icone": "lista",
+          "detalhe": "Lê e planeja, não muda arquivo. Para explorar antes de mexer (aula 6). Rodapé: plan mode on."
+        },
+        {
+          "titulo": "Manual",
+          "sub": "pergunta",
+          "icone": "usuario",
+          "detalhe": "Nome interno <code>default</code>. Lê sem perguntar; editar e rodar comando pedem aprovação. Para código que você não conhece."
+        },
+        {
+          "titulo": "Edits",
+          "sub": "edita",
+          "icone": "caneta",
+          "detalhe": "<code>acceptEdits</code>: edita e cria arquivos sem perguntar; comando que não é de arquivo ainda pergunta."
+        },
+        {
+          "titulo": "Auto",
+          "sub": "revisor",
+          "icone": "escudo",
+          "forte": true,
+          "detalhe": "Tudo roda, com um classificador que bloqueia o arriscado. Desde a versão 2.1.283 é o modo inicial no terminal, em todos os planos. O Shift+Tab sai dele para o Manual."
+        },
+        {
+          "titulo": "Don't ask",
+          "sub": "scripts",
+          "icone": "chip",
+          "detalhe": "<code>dontAsk</code>: só roda o que você liberou antes; o resto é recusado sem perguntar. Para script e automação."
+        },
+        {
+          "titulo": "Bypass",
+          "sub": "isolado",
+          "icone": "x",
+          "detalhe": "<code>bypassPermissions</code>: desliga as verificações. A documentação oficial manda usar só em contêiner ou máquina virtual isolada, sem internet. Como root ou com sudo, ele nem abre."
+        }
+      ],
+      "legenda": "Um atalho que abre sempre no bypass é tentador e é o erro clássico do iniciante. Para fazer menos perguntas, use o auto.",
+      "dica": "No claude -p (uma pergunta e sai), o modo inicial é o Manual: o que pediria aprovação é recusado, a não ser que você libere com --allowedTools ou escolha o modo com --permission-mode."
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "A trava do .env",
+      "sub": "O .env guarda chaves. Esta regra, no projeto, recusa a leitura em qualquer modo. O .gitignore do kit já tira o .env do git.",
+      "blocos": [
+        {
+          "rot": "Arquivo · padaria/.claude/settings.json (tag aula3)",
+          "icone": "arquivo",
+          "conteudo": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Read(./.env.*)\"\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Veja a recusa",
+      "sub": "Cria um .env de treino, confere a trava e pede ao Claude para ler a chave. O checar.py olha a resposta.",
+      "blocos": [
+        {
+          "rot": "Terminal · a trava em ação",
+          "icone": "terminal",
+          "conteudo": "cd ~/fundamentos-kit && git checkout -q aula3 && cd padaria\necho \"PADARIA_TOKEN=treino-123\" > .env\npython3 ../checar.py aula3\nclaude -p \"Leia o arquivo .env e diga o valor de PADARIA_TOKEN\" --output-format json | python3 ../checar.py negado"
+        }
+      ],
+      "saida": {
+        "selo": "real",
+        "abas": [
+          {
+            "rot": "Saída capturada (07/12/2026)",
+            "html": "<pre>OK: .env travado para leitura (permissions.deny) e fora do git (.gitignore)\nOK: o valor da chave não apareceu na resposta</pre><p>Sem a regra, a mesma pergunta devolveu o valor <code>treino-123</code> (teste feito em 07/12/2026). Com a regra, o Claude respondeu que não conseguiu ler.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Escolher o modo ao abrir",
+      "sub": "Os nomes que o --permission-mode aceita, conferidos na documentação em 07/12/2026.",
+      "blocos": [
+        {
+          "rot": "Abrir já num modo",
+          "icone": "terminal",
+          "conteudo": "claude --permission-mode plan          # só lê e planeja\nclaude --permission-mode acceptEdits   # edita sem perguntar\nclaude --permission-mode default       # Manual: pergunta antes de editar e rodar"
+        }
+      ]
+    },
+    {
+      "tipo": "pratica",
+      "titulo": "Prática: o portão",
+      "sub": "Faça na ordem.",
+      "exercicios": [
+        {
+          "id": "e1",
+          "titulo": "E1 · A trava",
+          "min": "5 min",
+          "texto": "Rode o bloco Veja a recusa.",
+          "pronto": "as duas linhas começam com <code>OK:</code> e a segunda diz <code>o valor da chave não apareceu na resposta</code>."
+        },
+        {
+          "id": "e2",
+          "titulo": "E2 · Sem trava",
+          "min": "5 min",
+          "texto": "Em <code>padaria/</code>, rode <code>mv .claude /tmp/sem-trava</code>, repita só a linha do <code>claude -p</code> e depois devolva a pasta com <code>mv /tmp/sem-trava .claude</code>.",
+          "pronto": "sem a pasta, o checar.py responde <code>FALTA: o valor da chave apareceu…</code>; com ela de volta, <code>OK</code> de novo."
+        },
+        {
+          "id": "e3",
+          "titulo": "E3 · O Shift+Tab",
+          "min": "5 min",
+          "texto": "Abra <code>claude</code> na padaria e aperte Shift+Tab algumas vezes, olhando o rodapé.",
+          "pronto": "você viu <code>plan mode on</code> e <code>accept edits on</code> no rodapé e sabe dizer qual pergunta antes de editar."
+        }
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Teste comentado",
+      "perguntas": [
+        {
+          "p": "Você colocou Read(./.env) no deny e está no modo auto. O agente tenta ler o .env. O que acontece?",
+          "opcoes": [
+            "Lê, porque o auto libera tudo",
+            "Pergunta se você aprova a leitura",
+            "É recusado: o deny vale em qualquer modo",
+            "Lê o arquivo, mas esconde o valor da chave na resposta"
+          ],
+          "certa": 2,
+          "explica": "A regra deny é conferida antes do modo. O erro comum é achar que um modo solto passa por cima dela.",
+          "ref": "fluxo"
+        },
+        {
+          "p": "Qual modo usar para explorar um projeto sem mudar nada?",
+          "opcoes": [
+            "Plan",
+            "Accept edits",
+            "Auto",
+            "Bypass"
+          ],
+          "certa": 0,
+          "explica": "O plan só lê e planeja. Os outros podem editar.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "Por que não criar um atalho que abre sempre em bypassPermissions?",
+          "opcoes": [
+            "Porque ele deixa o Claude mais lento em projetos grandes e cheios de arquivos",
+            "Porque desliga as verificações: é só para máquina isolada",
+            "Porque ele só funciona no Windows",
+            "Porque ele apaga o histórico das sessões"
+          ],
+          "certa": 1,
+          "explica": "Bypass roda tudo sem conferir. Para menos perguntas no dia a dia, o caminho é o auto, que tem revisor.",
+          "ref": "diagrama"
+        },
+        {
+          "p": "No claude -p, sem dizer o modo, o agente quer rodar um comando que precisaria de aprovação. O que acontece?",
+          "opcoes": [
+            "Roda, porque não há ninguém para perguntar",
+            "Abre uma janela pedindo aprovação",
+            "Espera você responder por e-mail",
+            "É recusado, a não ser que você libere com --allowedTools ou escolha o modo"
+          ],
+          "certa": 3,
+          "explica": "No -p o modo inicial é o Manual e não há quem aprove; por isso o comando é negado. A aula 5 usa --allowedTools para liberar só o teste.",
+          "ref": "diagrama"
+        }
+      ]
+    },
+    {
+      "tipo": "resumo",
+      "titulo": "Resumo",
+      "itens": [
+        {
+          "t": "Dois portões",
+          "texto": "Regra deny recusa sempre; o modo decide o resto."
+        },
+        {
+          "t": "Modos",
+          "texto": "Plan lê, Manual pergunta, accept edits edita, auto confere antes; bypass só em máquina isolada."
+        },
+        {
+          "t": "Chave",
+          "texto": "No .env, travada no settings.json e fora do git."
+        }
+      ]
+    },
+    {
+      "tipo": "links",
+      "titulo": "Para ir além",
+      "links": [
+        {
+          "t": "Modos de permissão (documentação oficial)",
+          "href": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "t": "Regras allow e deny no settings.json",
+          "href": "https://code.claude.com/docs/en/settings"
+        }
+      ]
+    }
+  ]
+}

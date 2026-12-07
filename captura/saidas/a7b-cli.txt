@@ -1,0 +1,4 @@
+$ padaria --help -> saída 0
+$ padaria produtos -> saída 0
+$ padaria pedidos --status aberto -> saída 0
+OK: 3 comandos responderam contra a API local

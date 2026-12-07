@@ -1,0 +1,4 @@
+claude: ok (2.1.337 (Claude Code))
+python3: ok (Python 3.12.3)
+git: ok (git version 2.43.0)
+OK: ambiente pronto para o curso

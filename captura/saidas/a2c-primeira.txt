@@ -1,0 +1,3 @@
+É um sistema simples de padaria em Python: lê produtos e pedidos de arquivos JSON e gera o relatório do dia, com quantos pedidos estão abertos, o total deles em reais e quais produtos precisam de reposição.
+
+Encontrei também um erro: em `pedidos.py:20`, a função `vencido` compara ao contrário. Ela usa `validade > hoje` e devolve True justamente para produtos ainda dentro da validade.

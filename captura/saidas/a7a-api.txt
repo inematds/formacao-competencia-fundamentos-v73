@@ -1,0 +1,11 @@
+API da Padaria em http://127.0.0.1:<porta> (Ctrl+C para parar)
+{
+ "id": 2,
+ "nome": "Pão de queijo",
+ "preco": 2.5,
+ "estoque": 4,
+ "validade": "2027-01-05"
+}
+{
+ "erro": "chave ausente ou errada"
+}
