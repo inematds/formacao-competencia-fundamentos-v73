@@ -50,7 +50,7 @@
           "icone": "arquivo",
           "col": 2,
           "lin": 1,
-          "detalhe": "Cada arquivo com uma linha sobre o que faz, do mais importante ao menos, e um diagrama mermaid. Fica no projeto para a próxima sessão."
+          "detalhe": "Cada arquivo com uma linha sobre o que faz, do mais importante ao menos, e um diagrama mermaid (desenho escrito em texto, que editores e o GitHub mostram como figura). Fica no projeto para a próxima sessão."
         },
         {
           "id": "plano",
@@ -262,50 +262,50 @@
         {
           "p": "O que o modo plan faz?",
           "opcoes": [
-            "Lê e propõe um plano, sem mudar arquivo",
-            "Executa o plano mais rápido",
-            "Muda os arquivos primeiro e depois explica o que fez",
-            "Só funciona com o Opus"
+            "Lê e propõe, sem mudar arquivo",
+            "Edita e depois explica",
+            "Edita só depois que você aprova cada arquivo",
+            "Roda os testes antes de editar"
           ],
           "certa": 0,
-          "explica": "Plan só lê e planeja. Construir é depois, em outro modo.",
-          "ref": "fluxo"
+          "explica": "Plan só lê e propõe. Aprovar arquivo por arquivo é o modo Manual.",
+          "ref": "codigo"
         },
         {
           "p": "Para que serve guardar o inventário num arquivo do projeto?",
           "opcoes": [
-            "Para o git ficar maior",
-            "Para a próxima sessão entender o projeto sem reler tudo",
-            "Porque sem ele o agente não consegue ler nenhum arquivo do projeto",
-            "Para substituir os testes"
+            "Para o git não perder os arquivos novos",
+            "Para a próxima sessão começar sabendo",
+            "Para o agente conseguir ler o código",
+            "Para substituir o CLAUDE.md"
           ],
           "certa": 1,
-          "explica": "O inventário é um mapa reaproveitável. Não substitui teste; economiza leitura.",
-          "ref": "fluxo"
+          "explica": "Uma sessão nova não lembra da anterior. O inventário poupa reler tudo; o agente lê o código com ou sem ele.",
+          "ref": "codigo"
         },
         {
           "p": "Como provar que o plano não mexeu em nada?",
           "opcoes": [
-            "Perguntar ao agente se ele mudou algo",
-            "Olhar o rodapé da sessão",
-            "Contar as linhas do plano",
-            "Comparar os arquivos com uma foto de antes (checar.py intacto)"
+            "Perguntar ao agente",
+            "Ver se ele pediu aprovação",
+            "checar.py foto e intacto",
+            "Ler o plano inteiro"
           ],
-          "certa": 3,
-          "explica": "A prova é comparar os arquivos (a foto do checar.py, ou o git status), não a palavra do agente.",
+          "certa": 2,
+          "explica": "Só a comparação com uma foto de antes prova. O agente pode se enganar; não pedir aprovação não prova nada.",
           "ref": "codigo"
         },
         {
           "p": "Por que testar com uma sessão nova no fim?",
           "opcoes": [
-            "Porque a sessão velha ficou sem bateria",
-            "Porque é obrigatório no modo plan",
-            "Porque quem não viu a conversa não é levado pelo raciocínio de quem escreveu",
-            "Porque a sessão nova usa um modelo melhor"
+            "Porque a sessão velha não roda mais comandos de terminal",
+            "Porque quem não viu a conversa não é levado por ela",
+            "Porque o modo plan exige",
+            "Porque a sessão nova usa outro modelo"
           ],
-          "certa": 2,
-          "explica": "Olhos novos pegam o que o autor dá como óbvio. A documentação oficial recomenda revisar com quem não escreveu.",
-          "ref": "fluxo"
+          "certa": 1,
+          "explica": "Quem escreveu tende a confirmar o próprio raciocínio. Uma sessão limpa só tem o arquivo e o pedido.",
+          "ref": "pratica"
         }
       ]
     },

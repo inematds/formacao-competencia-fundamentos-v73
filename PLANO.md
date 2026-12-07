@@ -30,3 +30,10 @@ Aulas-fonte 000–002 (mapa da comunidade, capa de módulo, conselho de estudo) 
 
 ## Verificação (07/12/2026, docs oficiais em code.claude.com/docs)
 setup (instalação, requisitos, autenticação, `claude doctor`), permission-modes, interactive-mode, commands, cli-reference, settings (deny `Read(./.env)`), skills, mcp (tool search), tools-reference, checkpointing, memory, how-claude-code-works (loop), best-practices. Versão local usada nas capturas: Claude Code 2.1.337.
+
+## Revisão 1 (07/12/2026, nota 6 → correções)
+- Aula 2 ganhou "Abra o terminal" (Mac, Windows pelo WSL, Linux) e "Prepare o computador". Conferido em 07/12/2026: Apple Support "Open or quit Terminal on Mac" (Spotlight → Terminal); Microsoft Learn "Install WSL" (`wsl --install` no PowerShell como administrador, reiniciar, criar usuário e senha no Ubuntu); git-scm "Installing Git" (no macOS, `git --version` oferece as Command Line Tools); docs.python.org "Using Python on macOS" (as Command Line Tools trazem um `python3`). No Windows o curso recomenda um caminho só: WSL + Ubuntu.
+- Limite da trava (permissions, 07/12/2026): `Read(./.env)` vale para as ferramentas de leitura e para comandos que o Claude Code reconhece no Bash (`cat`, `head`, `tail`, `sed`), não para o mesmo arquivo aberto por outro programa. A aula 3 diz isso com todas as letras.
+- `--permission-mode manual` (cli-reference, 07/12/2026): alias de `default`, desde a v2.1.200; o `--help` lista `manual`.
+- Kit: `checar.py negado` reprova JSON de erro, sem `result` ou sem `.env`; `servidor.py` apaga o `url.txt` ao subir e ao parar (Ctrl+C ou `kill`); `checar.py aula7` usa um endereço temporário (não mexe no `url.txt` do aluno) e responde FALTA com `chmod +x` em vez de traceback; `aula4-sessao.md` com comentários em linhas próprias; `aula7-teste-limpo.md` chama `meu-cli/padaria` pelo caminho.
+- A resposta capturada da aula 2 cita `pedidos.py:20` (o modelo errou o número): a aula mantém a captura real e avisa que é a linha 19.

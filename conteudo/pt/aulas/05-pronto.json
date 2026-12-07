@@ -182,7 +182,7 @@
           ],
           "exemplo": {
             "rot": "Pedido em passos",
-            "texto": "Abra pedidos.py, vá na linha 20 e troque o maior por menor."
+            "texto": "Abra pedidos.py, vá na linha 19 e troque o maior por menor."
           }
         },
         {
@@ -208,7 +208,7 @@
     {
       "tipo": "codigo",
       "titulo": "Veja o erro antes",
-      "sub": "Os dois testes de validade falham. É o ponto de partida.",
+      "sub": "Os dois testes de validade falham. É o ponto de partida. <code>python3 -m unittest</code> roda os testes automáticos do projeto (o unittest vem com o Python).",
       "blocos": [
         {
           "rot": "Terminal · os testes falham",
@@ -241,7 +241,7 @@
     {
       "tipo": "codigo",
       "titulo": "Peça e confira",
-      "sub": "accept edits deixa editar; o --allowedTools libera só o comando dos testes. A resposta do Claude vai para resposta.txt; o que importa são as linhas do checar.py e do diff.",
+      "sub": "accept edits deixa editar; o --allowedTools libera só o comando dos testes. A resposta do Claude vai para resposta.txt; o que importa são as linhas do checar.py e do <code>git diff --stat</code>, que lista os arquivos que mudaram.",
       "blocos": [
         {
           "rot": "Terminal · o agente conserta e prova",
@@ -287,50 +287,50 @@
         {
           "p": "Qual destes é um \"pronto quando\" que dá para conferir?",
           "opcoes": [
-            "Quando o relatório estiver bonito",
+            "Quando o relatório estiver correto",
             "Quando python3 -m unittest passar inteiro",
-            "Quando o agente achar que acabou",
-            "Quando você olhar e gostar do jeito que ficou"
+            "Quando o agente confirmar que testou tudo",
+            "Quando o código ficar mais limpo"
           ],
           "certa": 1,
-          "explica": "Um comando com resultado claro. Os outros dependem de gosto ou da palavra do agente.",
-          "ref": "fluxo"
+          "explica": "Pronto se confere sem perguntar a ninguém: um comando, um número, um arquivo. \"Correto\" e \"limpo\" dependem de opinião; a confirmação do agente não é prova.",
+          "ref": "passos"
         },
         {
           "p": "Por que pedir o resultado em vez dos passos?",
           "opcoes": [
-            "Porque gasta menos da assinatura",
-            "Porque o agente não aceita passos",
-            "Porque se o seu diagnóstico estiver errado, o teste mostra, e ele procura a causa certa",
-            "Porque passos só funcionam no chat"
+            "Porque gasta bem menos da sua assinatura",
+            "Porque o seu diagnóstico pode estar errado",
+            "Porque o agente ignora passos",
+            "Porque passos só valem no modo plan"
           ],
-          "certa": 2,
-          "explica": "Com passos, ele obedece mesmo errado. Com resultado e prova, o erro de diagnóstico aparece no teste.",
+          "certa": 1,
+          "explica": "Se você manda trocar a linha errada, ele troca a linha errada. Com o resultado e o teste, um diagnóstico errado aparece, e ele procura a causa certa.",
           "ref": "passos"
         },
         {
           "p": "No claude -p do bloco, para que serve --allowedTools \"Bash(python3 -m unittest*)\"?",
           "opcoes": [
-            "Libera só o comando dos testes, que no -p seria recusado",
-            "Libera qualquer comando que o agente quiser rodar na pasta",
+            "Libera só o comando dos testes",
+            "Libera todo comando python3",
             "Desliga as perguntas de edição",
-            "Faz o modelo responder mais rápido"
+            "Deixa o agente instalar pacotes"
           ],
           "certa": 0,
-          "explica": "No -p não há quem aprove; sem a liberação, o comando do teste seria negado e o agente não conseguiria verificar. Editar quem libera é o accept edits.",
+          "explica": "No -p, comando que precisa de aprovação é recusado. A regra libera só o que começa com python3 -m unittest; as edições vêm do acceptEdits.",
           "ref": "codigo"
         },
         {
           "p": "O agente disse \"pronto, corrigi\". O que você faz antes de aceitar?",
           "opcoes": [
-            "Aceita: ele já disse que conferiu e mostrou a resposta inteira",
-            "Pergunta de novo se tem certeza",
-            "Pede para ele reescrever o pedido",
-            "Roda a prova você mesmo: o checar.py e o git diff"
+            "Aceita, se ele mostrou o teste",
+            "Pergunta se ele tem certeza",
+            "Roda o checar.py e o git diff",
+            "Pede para ele revisar o código"
           ],
-          "certa": 3,
-          "explica": "Você confere a prova, não a promessa. É barato e pega o que passou batido.",
-          "ref": "pratica"
+          "certa": 2,
+          "explica": "A prova é sua: rode o comando do pronto quando e veja o que mudou. O que ele mostra na conversa pode ser de antes da última mudança.",
+          "ref": "codigo"
         }
       ]
     },

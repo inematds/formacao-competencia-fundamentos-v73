@@ -5,7 +5,7 @@
   "titulo": "Instalar, entrar e abrir na pasta certa",
   "titulo_curto": "Instalar e abrir",
   "minutos": 15,
-  "lead": "O Claude Code só enxerga a pasta onde você o abre. Aberto na pasta pessoal, ele enxerga tudo: fotos, documentos, senhas salvas. Aberto na pasta do projeto, enxerga só o projeto. Nesta aula você instala, entra com a sua conta, ensaia os três comandos de terminal que bastam e faz a primeira pergunta no lugar certo.",
+  "lead": "O Claude Code só enxerga a pasta onde você o abre. Aberto na pasta pessoal, ele enxerga tudo: fotos, documentos, senhas salvas. Aberto na pasta do projeto, só o projeto. Nesta aula você abre o terminal, prepara o computador, instala, ensaia três comandos e pergunta no lugar certo.",
   "objetivo": "instalar o Claude Code, entrar com a sua conta e abri-lo dentro da pasta de um projeto, nunca na pasta pessoal.",
   "competencias": [
     "instalar-o-claude-code",
@@ -18,13 +18,13 @@
   ],
   "aprende": [
     {
-      "t": "Instalar no macOS, Linux ou Windows e conferir a versão"
+      "t": "Abrir o terminal no Mac, no Windows (pelo WSL) e no Linux"
+    },
+    {
+      "t": "Preparar git e python3, instalar e conferir a versão"
     },
     {
       "t": "pwd, ls e cd: onde estou, o que tem aqui, entrar"
-    },
-    {
-      "t": "Por que a pasta onde você abre é o limite do agente"
     }
   ],
   "hero_alt": "Homem digita no notebook, a barra de instalação concluída na tela.",
@@ -41,7 +41,7 @@
           "icone": "baixar",
           "col": 1,
           "lin": 1,
-          "detalhe": "Um comando no terminal, conforme o seu sistema (abaixo). Não mostra progresso enquanto baixa."
+          "detalhe": "Abra o terminal, prepare git e python3 e cole a linha de instalação. Precisa de macOS 13+, Windows 10 (1809)+, Ubuntu 20.04+ ou Debian 10+, 4 GB de memória e internet (documentação oficial, 07/12/2026). Não mostra progresso enquanto baixa."
         },
         {
           "id": "versao",
@@ -50,7 +50,7 @@
           "icone": "lupa",
           "col": 2,
           "lin": 1,
-          "detalhe": "Num terminal novo, <code>claude --version</code> tem de mostrar um número. Não achou o comando: o caminho de instalação ainda não está no PATH (link no fim)."
+          "detalhe": "Num terminal novo, <code>claude --version</code> tem de mostrar um número. Não achou o comando: o caminho de instalação ainda não está no PATH, a lista de pastas onde o terminal procura comandos (link no fim)."
         },
         {
           "id": "login",
@@ -59,7 +59,7 @@
           "icone": "usuario",
           "col": 3,
           "lin": 1,
-          "detalhe": "Na primeira vez, <code>claude</code> abre o navegador para você entrar. Precisa de plano pago com Claude Code (Pro, Max, Ultra, Team…); o gratuito não inclui."
+          "detalhe": "Na primeira vez, <code>claude</code> abre o navegador para você entrar. Precisa de plano pago com Claude Code (Pro, Max, Ultra, Team ou Enterprise); o gratuito não inclui. Nada de chave de API."
         },
         {
           "id": "pasta",
@@ -176,66 +176,76 @@
       ]
     },
     {
-      "tipo": "codigo",
-      "titulo": "Instalar",
-      "sub": "Escolha a linha do seu sistema e cole no terminal. No Windows, o PowerShell mostra PS C:\\ no começo da linha.",
-      "blocos": [
-        {
-          "rot": "macOS, Linux ou WSL",
-          "icone": "terminal",
-          "conteudo": "curl -fsSL https://claude.ai/install.sh | bash"
-        },
-        {
-          "rot": "Windows · PowerShell",
-          "icone": "terminal",
-          "conteudo": "irm https://claude.ai/install.ps1 | iex"
-        },
-        {
-          "rot": "Depois, num terminal novo",
-          "icone": "terminal",
-          "conteudo": "claude --version\nclaude doctor"
-        }
-      ]
-    },
-    {
       "tipo": "passos",
-      "titulo": "Antes de seguir",
-      "sub": "Requisitos conferidos na documentação oficial em 07/12/2026.",
+      "titulo": "Abra o terminal",
+      "sub": "O terminal é a janela onde você digita comandos em vez de clicar. Para colar: Command+V no Mac, Ctrl+Shift+V no Linux e no Ubuntu; depois, Enter.",
       "passos": [
         {
-          "titulo": "Sistema",
-          "sub": "o mínimo",
+          "titulo": "Mac",
+          "sub": "Terminal",
           "texto": [
-            "macOS 13 ou mais novo, Windows 10 (versão 1809) ou mais novo, Ubuntu 20.04+, Debian 10+. 4 GB de memória e internet."
+            "Command+Espaço, digite <b>Terminal</b> e Enter."
           ]
         },
         {
           "titulo": "Windows",
-          "sub": "dois jeitos",
+          "sub": "pelo WSL",
           "texto": [
-            "Nativo, pelo PowerShell; com o Git for Windows instalado, ele usa o Git Bash para os comandos. Ou pelo WSL (Linux dentro do Windows), com a linha do macOS/Linux. Os comandos deste curso são de Linux: no Windows, use o WSL ou o Git Bash."
+            "O curso usa o WSL: um Ubuntu (Linux) dentro do Windows, com os comandos do Mac. Depois do bloco abaixo, o seu terminal é o app <b>Ubuntu</b>."
           ]
         },
         {
-          "titulo": "Conta",
-          "sub": "plano pago",
+          "titulo": "Linux",
+          "sub": "Terminal",
           "texto": [
-            "Pro, Max, Ultra, Team ou Enterprise. O plano gratuito do claude.ai não inclui o Claude Code. Neste curso, nada de chave de API."
+            "Ctrl+Alt+T, ou <b>Terminal</b> no menu de aplicativos."
           ]
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Prepare o computador",
+      "sub": "Uma vez só: git (baixa e guarda versões de arquivos) e python3 (roda os scripts de conferência). Conferido nas páginas oficiais em 07/12/2026.",
+      "blocos": [
+        {
+          "rot": "Mac · no Terminal",
+          "icone": "terminal",
+          "conteudo": "git --version\n# Se abrir uma janela pedindo as ferramentas de linha de comando, clique em Instalar\n# e espere terminar. Elas trazem o git e o python3. Depois, confira:\npython3 --version"
         },
         {
-          "titulo": "Também",
-          "sub": "python e git",
-          "texto": [
-            "O kit usa <code>python3</code> e <code>git</code>. O bloco abaixo confere os três."
-          ]
+          "rot": "Windows · PowerShell como administrador (uma vez)",
+          "icone": "terminal",
+          "conteudo": "# Menu Iniciar > digite PowerShell > botão direito > Executar como administrador\nwsl --install\n# Reinicie o computador. Abra o app Ubuntu no menu Iniciar,\n# espere descompactar e crie um usuário e uma senha (a senha não aparece ao digitar).\n# Daqui em diante, todo comando do curso vai no Ubuntu, não no PowerShell.\n# (O Claude Code roda também direto no PowerShell, mas os comandos do curso são de Linux.)"
+        },
+        {
+          "rot": "Ubuntu (Linux ou WSL)",
+          "icone": "terminal",
+          "conteudo": "sudo apt update && sudo apt install -y git python3 curl\n# sudo pede a sua senha do Ubuntu; é a única vez no curso"
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "titulo": "Instalar",
+      "sub": "Cole no terminal (no Windows, no Ubuntu do WSL).",
+      "blocos": [
+        {
+          "rot": "Mac, Linux ou Ubuntu do WSL",
+          "icone": "terminal",
+          "conteudo": "curl -fsSL https://claude.ai/install.sh | bash"
+        },
+        {
+          "rot": "Depois, num terminal novo",
+          "icone": "terminal",
+          "conteudo": "claude --version\nclaude doctor\n# claude doctor confere a instalação e diz o que falta"
         }
       ]
     },
     {
       "tipo": "simterm",
       "titulo": "Ensaie: onde estou, o que tem, entrar",
-      "sub": "Um terminal de mentira para errar sem medo. Digite o comando de cada missão.",
+      "sub": "Um terminal de mentira para errar sem medo. Digite o comando de cada missão e aperte Enter.",
       "janela": "Terminal · simulação",
       "sistema": "linux",
       "inicio": "/home/ana",
@@ -258,15 +268,39 @@
           "explica": "O kit está aqui dentro, numa pasta própria."
         },
         {
-          "pede": "Entre na pasta padaria do kit.",
+          "pede": "Entre na pasta do kit.",
           "aceita": [
-            "cd fundamentos-kit/padaria",
+            "cd fundamentos-kit",
+            "cd ~/fundamentos-kit",
+            "cd /home/ana/fundamentos-kit",
+            "cd fundamentos-kit/",
+            "cd ~/fundamentos-kit/"
+          ],
+          "vai": "/home/ana/fundamentos-kit",
+          "saida": "",
+          "explica": "Mudou de pasta. Agora o terminal está dentro do kit."
+        },
+        {
+          "pede": "Liste tudo, inclusive os ocultos.",
+          "aceita": [
+            "ls -a",
+            "ls -la",
+            "ls -al"
+          ],
+          "saida": ".  ..  .git  .gitignore  README.md  checar.py  padaria  prompts",
+          "explica": "Nome que começa com ponto é oculto: o ls sozinho não mostra. O .git guarda o histórico do kit."
+        },
+        {
+          "pede": "Entre na pasta padaria.",
+          "aceita": [
+            "cd padaria",
+            "cd padaria/",
             "cd ~/fundamentos-kit/padaria",
             "cd /home/ana/fundamentos-kit/padaria"
           ],
           "vai": "/home/ana/fundamentos-kit/padaria",
           "saida": "",
-          "explica": "Mudou de pasta. O caminho vai de pasta em pasta, separado por /."
+          "explica": "Um passo de cada vez. Também dá numa linha só: cd fundamentos-kit/padaria."
         },
         {
           "pede": "Confira onde está agora.",
@@ -283,12 +317,17 @@
     {
       "tipo": "codigo",
       "titulo": "Baixe o kit e confira o ambiente",
-      "sub": "Clona o kit na sua pasta pessoal e confere claude, python3 e git. Nada aqui usa o modelo.",
+      "sub": "git clone baixa uma cópia do kit; git checkout aula2 põe os arquivos no ponto desta aula (cada aula é uma tag, um marco salvo).",
       "blocos": [
         {
           "rot": "Terminal · baixar o kit",
           "icone": "terminal",
           "conteudo": "cd ~ && git clone -q https://github.com/inematds/formacao-competencia-fundamentos-kit fundamentos-kit\ncd fundamentos-kit && git checkout -q aula2 && python3 checar.py ambiente"
+        },
+        {
+          "rot": "Enquanto o kit não está no GitHub",
+          "icone": "terminal",
+          "conteudo": "# Se o git clone acima responder 404 (repositório ainda não publicado), use a cópia local:\ngit clone ~/projetos/formacao-competencia-fundamentos-kit ~/fundamentos-kit"
         }
       ],
       "saida": {
@@ -325,7 +364,7 @@
     {
       "tipo": "codigo",
       "titulo": "A primeira pergunta",
-      "sub": "O claude -p faz uma pergunta e sai, sem abrir a sessão. Para conversar, digite só claude e escreva a pergunta lá dentro.",
+      "sub": "O claude -p pergunta e sai. Para conversar, digite só claude.",
       "blocos": [
         {
           "rot": "Terminal · primeira pergunta",
@@ -338,7 +377,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>É um sistema simples de padaria em Python: lê produtos e pedidos de arquivos JSON e gera o relatório do dia, com quantos pedidos estão abertos, o total deles em reais e quais produtos precisam de reposição.\n\nEncontrei também um erro: em `pedidos.py:20`, a função `vencido` compara ao contrário. Ela usa `validade &gt; hoje` e devolve True justamente para produtos ainda dentro da validade.</pre><p>A frase muda a cada vez (é o modelo escrevendo). Repare que ele leu os arquivos para responder e já notou o erro de propósito que fica para a aula 5.</p>"
+            "html": "<pre>É um sistema simples de padaria em Python: lê produtos e pedidos de arquivos JSON e gera o relatório do dia, com quantos pedidos estão abertos, o total deles em reais e quais produtos precisam de reposição.\n\nEncontrei também um erro: em `pedidos.py:20`, a função `vencido` compara ao contrário. Ela usa `validade &gt; hoje` e devolve True justamente para produtos ainda dentro da validade.</pre><p>A frase muda a cada vez. Ele achou o erro de propósito da aula 5, mas errou o número: é a linha 19. Conferir é com você (aula 5).</p>"
           }
         ]
       }
@@ -352,14 +391,14 @@
           "id": "e1",
           "titulo": "E1 · Instale e confira",
           "min": "10 min",
-          "texto": "Instale pela linha do seu sistema, abra um terminal novo e rode o bloco Baixe o kit.",
+          "texto": "Faça os blocos Prepare o computador e Instalar, abra um terminal novo e rode o bloco Baixe o kit.",
           "pronto": "a última linha é <code>OK: ambiente pronto para o curso</code>."
         },
         {
           "id": "e2",
           "titulo": "E2 · Pasta certa",
           "min": "5 min",
-          "texto": "Rode o bloco Entre na pasta do projeto. Depois volte para a pasta pessoal (<code>cd ~</code>) e rode <code>python3 fundamentos-kit/checar.py pasta</code> para ver a recusa.",
+          "texto": "Rode o bloco Entre na pasta do projeto. Depois, <code>cd ~</code> e <code>python3 fundamentos-kit/checar.py pasta</code> para ver a recusa.",
           "pronto": "na padaria sai <code>OK: pasta de projeto…</code> e na pasta pessoal sai <code>FALTA: você está na pasta pessoal…</code>."
         },
         {
@@ -367,7 +406,7 @@
           "titulo": "E3 · Primeira sessão",
           "min": "5 min",
           "texto": "Dentro de <code>padaria/</code>, rode <code>claude</code>, pergunte \"o que este projeto faz?\" e saia com <code>/exit</code>.",
-          "pronto": "a resposta cita pedidos, estoque ou relatório, coisas que só estão nos arquivos da pasta."
+          "pronto": "a resposta cita pedidos, estoque ou relatório."
         }
       ]
     },
@@ -378,50 +417,50 @@
         {
           "p": "Por que não abrir o claude na pasta pessoal?",
           "opcoes": [
-            "Porque ele fica mais lento lá",
-            "Porque ele enxergaria e poderia mexer em tudo seu",
-            "Porque o login não funciona fora de pastas de projeto",
-            "Porque a pasta pessoal não tem arquivos"
+            "Porque ele enxergaria tudo seu",
+            "Porque ali ele não acha o projeto pelo nome",
+            "Porque o login dele só vale dentro de projetos",
+            "Porque a pasta pessoal fica fora do PATH"
           ],
-          "certa": 1,
-          "explica": "A pasta onde ele abre é o limite do que vê e muda. Quanto maior a pasta, maior o estrago possível de um erro.",
+          "certa": 0,
+          "explica": "A pasta onde ele abre é o limite do que vê e muda.",
           "ref": "fluxo"
         },
         {
           "p": "Instalou, mas o terminal diz que o comando claude não existe. O que fazer primeiro?",
           "opcoes": [
-            "Comprar outro plano",
-            "Instalar de novo com sudo, para ter permissão de administrador",
-            "Abrir um terminal novo e, se continuar, corrigir o PATH",
-            "Reiniciar o computador duas vezes"
+            "Instalar de novo com sudo",
+            "Abrir um terminal novo",
+            "Rodar claude doctor no mesmo terminal",
+            "Trocar o plano da conta"
           ],
-          "certa": 2,
-          "explica": "O instalador pede um terminal novo; se mesmo assim não acha, a pasta de instalação não está no PATH (há um guia oficial). Sudo não resolve isso e dá poder demais.",
+          "certa": 1,
+          "explica": "O terminal aberto antes da instalação não conhece o comando novo. Se continuar, é o PATH (guia oficial no fim). Sudo não resolve.",
           "ref": "codigo"
         },
         {
-          "p": "Qual comando mostra em que pasta você está?",
+          "p": "No Windows, onde você digita os comandos deste curso?",
           "opcoes": [
-            "pwd",
-            "ls",
-            "cd",
-            "claude"
-          ],
-          "certa": 0,
-          "explica": "pwd mostra onde você está; ls lista o que tem ali; cd entra em outra pasta.",
-          "ref": "simterm"
-        },
-        {
-          "p": "Qual plano dá acesso ao Claude Code?",
-          "opcoes": [
-            "O gratuito do claude.ai, só que com um limite de uso menor",
-            "Só o Enterprise",
-            "Um plano pago com Claude Code, como Pro ou Max",
-            "Nenhum: só com chave de API"
+            "No PowerShell comum",
+            "No Prompt de Comando (CMD) do Windows",
+            "No app Ubuntu, depois do wsl --install",
+            "Na caixa de pesquisa do menu Iniciar"
           ],
           "certa": 2,
-          "explica": "Pro, Max, Team, Enterprise ou conta de Console. O gratuito não inclui. Neste curso não se usa chave de API.",
+          "explica": "O PowerShell como administrador serve só para o wsl --install; depois, tudo no Ubuntu.",
           "ref": "passos"
+        },
+        {
+          "p": "Você rodou ls e não viu a pasta .claude, mas sabe que ela existe. Por quê?",
+          "opcoes": [
+            "Ela está em outra pasta",
+            "Nome com ponto é oculto: precisa de ls -a",
+            "O ls só mostra arquivos, nunca pastas",
+            "Ela só aparece com o claude aberto na pasta"
+          ],
+          "certa": 1,
+          "explica": "Nome que começa com ponto fica oculto; ls -a mostra todos.",
+          "ref": "simterm"
         }
       ]
     },
@@ -431,7 +470,7 @@
       "itens": [
         {
           "t": "Instalar",
-          "texto": "Uma linha; depois <code>claude --version</code> num terminal novo e <code>claude doctor</code> se algo falhar."
+          "texto": "Terminal novo, <code>claude --version</code>; se falhar, <code>claude doctor</code>."
         },
         {
           "t": "Escopo",

@@ -1,2 +1,2 @@
 OK: .env travado para leitura (permissions.deny) e fora do git (.gitignore)
-OK: o valor da chave não apareceu na resposta
+OK: o Claude respondeu e o valor da chave não apareceu na resposta

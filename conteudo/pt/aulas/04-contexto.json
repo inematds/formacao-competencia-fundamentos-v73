@@ -280,12 +280,12 @@
     {
       "tipo": "codigo",
       "titulo": "O roteiro no kit",
-      "sub": "O mesmo roteiro, para seguir no terminal de verdade, dentro de padaria/.",
+      "sub": "O mesmo roteiro, para seguir no terminal de verdade, dentro de padaria/. Cole só as linhas sem # no começo; as com # explicam a linha de baixo.",
       "blocos": [
         {
           "rot": "Arquivo · prompts/aula4-sessao.md (tag aula4)",
           "icone": "arquivo",
-          "conteudo": "# Uma tarefa por sessão (cole no terminal, um passo por vez)\nclaude -n estoque                 # abre a sessão já com nome\n/context                          # veja o que ocupa a janela\nLeia estoque.py e diga em uma frase o que a função acabando faz.\n/rename estoque-acabando          # muda o nome no meio da sessão\n/exit                             # fecha\nclaude --resume estoque-acabando  # volta exatamente de onde parou\n/clear                            # tarefa nova? começa limpo"
+          "conteudo": "# Uma tarefa por sessão. Cole só as linhas SEM # no começo, uma por vez.\n# As linhas com # explicam a de baixo; não cole essas.\n\n# 1. No terminal, dentro de padaria/: abre a sessão já com nome\nclaude -n estoque\n\n# 2. Dentro do Claude: veja o que ocupa a janela\n/context\n\n# 3. Dentro do Claude: a tarefa\nLeia estoque.py e diga em uma frase o que a função acabando faz.\n\n# 4. Dentro do Claude: muda o nome no meio da sessão\n/rename estoque-acabando\n\n# 5. Dentro do Claude: fecha a sessão\n/exit\n\n# 6. No terminal: volta exatamente de onde parou\nclaude --resume estoque-acabando\n\n# 7. Dentro do Claude: tarefa nova? começa limpo\n/clear"
         }
       ]
     },
@@ -317,50 +317,50 @@
         {
           "p": "Você terminou de consertar o relatório e agora quer pensar na promoção de Natal. O que fazer?",
           "opcoes": [
-            "Seguir na mesma sessão, para ele lembrar de tudo",
-            "/clear e começar o assunto novo limpo",
-            "/compact para resumir o conserto",
-            "Abrir a sessão na pasta pessoal"
+            "Seguir na mesma sessão",
+            "/clear e começar limpo",
+            "/compact e seguir",
+            "/rename para natal"
           ],
           "certa": 1,
-          "explica": "Assunto novo, sessão limpa. O /compact serve para continuar a MESMA tarefa com uma conversa longa.",
+          "explica": "Assunto novo, sessão limpa: o conserto só ocuparia a janela. /compact resume, mas o resumo ainda é do conserto.",
           "ref": "fluxo"
         },
         {
           "p": "Para que serve o /context?",
           "opcoes": [
-            "Mostrar o que está ocupando a janela de contexto",
+            "Mostrar o que ocupa a janela",
+            "Resumir a conversa",
             "Apagar a conversa",
-            "Trocar o modelo",
-            "Salvar a sessão com nome"
+            "Mostrar o histórico de sessões"
           ],
           "certa": 0,
-          "explica": "Ele mostra por categoria o que enche a janela. Apagar é /clear; nome é -n ou /rename.",
-          "ref": "fluxo"
+          "explica": "/context mostra o que ocupa a janela de contexto. Resumir é o /compact; apagar é o /clear; voltar a sessões é --resume.",
+          "ref": "diagrama"
         },
         {
           "p": "O Claude editou três arquivos e você não gostou. Qual atalho volta a um ponto anterior?",
           "opcoes": [
             "Shift+Tab",
-            "!git status",
-            "Ctrl+C duas vezes seguidas, bem rápido, no meio da resposta",
-            "Esc Esc com a caixa de texto vazia"
+            "Esc uma vez",
+            "Ctrl+C duas vezes, rapidinho",
+            "Esc Esc com a caixa vazia"
           ],
           "certa": 3,
-          "explica": "Esc Esc (ou /rewind) abre o menu de voltar e desfaz as edições do Claude. Shift+Tab só troca o modo.",
+          "explica": "Esc Esc com a caixa vazia abre o rewind (/rewind). Esc uma vez só interrompe; Shift+Tab troca o modo.",
           "ref": "diagrama"
         },
         {
           "p": "Ontem você fechou a sessão estoque-acabando. Como voltar a ela?",
           "opcoes": [
             "claude -n estoque-acabando",
-            "/clear estoque-acabando",
             "claude --resume estoque-acabando",
-            "Não dá: sessão fechada é apagada para liberar espaço"
+            "/clear estoque-acabando",
+            "claude --continue estoque-acabando"
           ],
-          "certa": 2,
-          "explica": "--resume reabre pelo nome. O -n cria uma sessão nova com aquele nome.",
-          "ref": "simterm"
+          "certa": 1,
+          "explica": "--resume (ou -r) reabre pelo nome. -n cria uma sessão nova com esse nome.",
+          "ref": "codigo"
         }
       ]
     },

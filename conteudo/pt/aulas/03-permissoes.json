@@ -26,7 +26,7 @@
       "t": "Por que o modo que pula tudo é só para máquina isolada"
     }
   ],
-  "hero_alt": "Mão aperta o botão verde de aprovar numa caixa de controle preta.",
+  "hero_alt": "Mão de mulher segura uma pasta com cadeado amarelo; a mão de um robô recua diante de um X vermelho.",
   "secoes": [
     {
       "tipo": "fluxo",
@@ -203,7 +203,7 @@
           "titulo": "Manual",
           "sub": "pergunta",
           "icone": "usuario",
-          "detalhe": "Nome interno <code>default</code>. Lê sem perguntar; editar e rodar comando pedem aprovação. Para código que você não conhece."
+          "detalhe": "No comando, <code>manual</code> (o nome antigo <code>default</code> ainda vale). Lê sem perguntar; editar e rodar comando pedem aprovação. Para código que você não conhece."
         },
         {
           "titulo": "Edits",
@@ -216,7 +216,7 @@
           "sub": "revisor",
           "icone": "escudo",
           "forte": true,
-          "detalhe": "Tudo roda, com um classificador que bloqueia o arriscado. Desde a versão 2.1.283 é o modo inicial no terminal, em todos os planos. O Shift+Tab sai dele para o Manual."
+          "detalhe": "Tudo roda, com um classificador (um segundo modelo que julga cada ação) que bloqueia o arriscado. Desde a versão 2.1.283 é o modo inicial no terminal, em todos os planos. O Shift+Tab sai dele para o Manual."
         },
         {
           "titulo": "Don't ask",
@@ -228,7 +228,7 @@
           "titulo": "Bypass",
           "sub": "isolado",
           "icone": "x",
-          "detalhe": "<code>bypassPermissions</code>: desliga as verificações. A documentação oficial manda usar só em contêiner ou máquina virtual isolada, sem internet. Como root ou com sudo, ele nem abre."
+          "detalhe": "<code>bypassPermissions</code>: desliga as verificações. A documentação oficial manda usar só em contêiner ou máquina virtual isolada (um computador de mentira, separado e descartável), sem internet. Como root ou com sudo, ele nem abre."
         }
       ],
       "legenda": "Um atalho que abre sempre no bypass é tentador e é o erro clássico do iniciante. Para fazer menos perguntas, use o auto.",
@@ -243,13 +243,18 @@
           "rot": "Arquivo · padaria/.claude/settings.json (tag aula3)",
           "icone": "arquivo",
           "conteudo": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(./.env)\",\n      \"Read(./.env.*)\"\n    ]\n  }\n}"
+        },
+        {
+          "rot": "O limite da trava (documentação, 07/12/2026)",
+          "icone": "cadeado",
+          "conteudo": "# A regra Read(./.env) vale para as ferramentas de leitura do Claude e para comandos\n# que ele reconhece no terminal, como cat, head, tail e sed.\n# Não é um cofre: um programa que abra o arquivo de outro jeito (um script em Python,\n# por exemplo) não é barrado pela regra.\n# Por isso: chave de verdade, só em projeto onde você aprova os comandos,\n# e nunca no modo que libera tudo."
         }
       ]
     },
     {
       "tipo": "codigo",
       "titulo": "Veja a recusa",
-      "sub": "Cria um .env de treino, confere a trava e pede ao Claude para ler a chave. O checar.py olha a resposta.",
+      "sub": "Cria um .env de treino, confere a trava e pede ao Claude para ler a chave. A saída vem em JSON (texto organizado em campos) e o checar.py olha o campo da resposta.",
       "blocos": [
         {
           "rot": "Terminal · a trava em ação",
@@ -262,7 +267,7 @@
         "abas": [
           {
             "rot": "Saída capturada (07/12/2026)",
-            "html": "<pre>OK: .env travado para leitura (permissions.deny) e fora do git (.gitignore)\nOK: o valor da chave não apareceu na resposta</pre><p>Sem a regra, a mesma pergunta devolveu o valor <code>treino-123</code> (teste feito em 07/12/2026). Com a regra, o Claude respondeu que não conseguiu ler.</p>"
+            "html": "<pre>OK: .env travado para leitura (permissions.deny) e fora do git (.gitignore)\nOK: o Claude respondeu e o valor da chave não apareceu na resposta</pre><p>Sem a regra, a mesma pergunta devolveu o valor <code>treino-123</code> (teste feito em 07/12/2026). Com a regra, o Claude respondeu que não conseguiu ler. Se o <code>claude -p</code> falhar (sem internet, sem login), o checar.py responde FALTA, nunca OK.</p>"
           }
         ]
       }
@@ -270,12 +275,12 @@
     {
       "tipo": "codigo",
       "titulo": "Escolher o modo ao abrir",
-      "sub": "Os nomes que o --permission-mode aceita, conferidos na documentação em 07/12/2026.",
+      "sub": "Os nomes que o --permission-mode aceita, conferidos na documentação e no claude --help 2.1.337 em 07/12/2026.",
       "blocos": [
         {
           "rot": "Abrir já num modo",
           "icone": "terminal",
-          "conteudo": "claude --permission-mode plan          # só lê e planeja\nclaude --permission-mode acceptEdits   # edita sem perguntar\nclaude --permission-mode default       # Manual: pergunta antes de editar e rodar"
+          "conteudo": "claude --permission-mode plan          # só lê e planeja\nclaude --permission-mode acceptEdits   # edita sem perguntar\nclaude --permission-mode manual        # pergunta antes de editar e rodar"
         }
       ]
     },
@@ -295,8 +300,8 @@
           "id": "e2",
           "titulo": "E2 · Sem trava",
           "min": "5 min",
-          "texto": "Em <code>padaria/</code>, rode <code>mv .claude /tmp/sem-trava</code>, repita só a linha do <code>claude -p</code> e depois devolva a pasta com <code>mv /tmp/sem-trava .claude</code>.",
-          "pronto": "sem a pasta, o checar.py responde <code>FALTA: o valor da chave apareceu…</code>; com ela de volta, <code>OK</code> de novo."
+          "texto": "Em <code>padaria/</code>, rode <code>ls</code> e depois <code>ls -a</code>: a pasta <code>.claude</code> só aparece no segundo, porque nome que começa com ponto é oculto. Tire a trava com <code>mv .claude /tmp/sem-trava</code>, rode <code>python3 ../checar.py aula3</code> e devolva com <code>mv /tmp/sem-trava .claude</code>.",
+          "pronto": "sem a pasta, o checar.py responde <code>FALTA: não achei .claude/settings.json…</code>; com ela de volta, <code>OK</code> de novo. Sem a regra, o Claude pode ler o .env: em 07/12/2026 ele devolveu o valor numa vez e, na outra, recusou por conta própria. Isso é sorte, não trava."
         },
         {
           "id": "e3",
@@ -312,52 +317,52 @@
       "titulo": "Teste comentado",
       "perguntas": [
         {
-          "p": "Você colocou Read(./.env) no deny e está no modo auto. O agente tenta ler o .env. O que acontece?",
+          "p": "Você colocou Read(./.env) no deny e está no modo auto. O agente tenta ler o .env com a ferramenta de leitura. O que acontece?",
           "opcoes": [
-            "Lê, porque o auto libera tudo",
-            "Pergunta se você aprova a leitura",
-            "É recusado: o deny vale em qualquer modo",
-            "Lê o arquivo, mas esconde o valor da chave na resposta"
+            "Lê, porque o auto libera leituras",
+            "Pergunta se você aprova",
+            "É recusado",
+            "Lê, mas esconde o valor"
           ],
           "certa": 2,
-          "explica": "A regra deny é conferida antes do modo. O erro comum é achar que um modo solto passa por cima dela.",
-          "ref": "fluxo"
+          "explica": "Deny vale em qualquer modo. O limite: vale para as ferramentas do Claude e comandos como cat; um script que abra o arquivo de outro jeito não é barrado.",
+          "ref": "codigo"
         },
         {
           "p": "Qual modo usar para explorar um projeto sem mudar nada?",
           "opcoes": [
-            "Plan",
             "Accept edits",
+            "Plan",
             "Auto",
-            "Bypass"
+            "Manual com --allowedTools"
           ],
-          "certa": 0,
-          "explica": "O plan só lê e planeja. Os outros podem editar.",
+          "certa": 1,
+          "explica": "Plan só lê e propõe. Manual também pergunta antes de editar, mas o plan nem tenta.",
           "ref": "diagrama"
         },
         {
           "p": "Por que não criar um atalho que abre sempre em bypassPermissions?",
           "opcoes": [
-            "Porque ele deixa o Claude mais lento em projetos grandes e cheios de arquivos",
-            "Porque desliga as verificações: é só para máquina isolada",
-            "Porque ele só funciona no Windows",
-            "Porque ele apaga o histórico das sessões"
+            "Porque ele desliga as verificações",
+            "Porque ele não lê o settings.json",
+            "Porque ele só existe no claude -p",
+            "Porque ele pede senha a cada comando"
           ],
-          "certa": 1,
-          "explica": "Bypass roda tudo sem conferir. Para menos perguntas no dia a dia, o caminho é o auto, que tem revisor.",
+          "certa": 0,
+          "explica": "Bypass roda tudo sem perguntar: a documentação manda usar só em contêiner ou máquina virtual isolada (um computador separado, de descarte).",
           "ref": "diagrama"
         },
         {
           "p": "No claude -p, sem dizer o modo, o agente quer rodar um comando que precisaria de aprovação. O que acontece?",
           "opcoes": [
-            "Roda, porque não há ninguém para perguntar",
-            "Abre uma janela pedindo aprovação",
-            "Espera você responder por e-mail",
-            "É recusado, a não ser que você libere com --allowedTools ou escolha o modo"
+            "Roda, porque não há quem perguntar",
+            "Para e espera você digitar sim no terminal",
+            "É recusado, a menos que você libere",
+            "Troca sozinho para o modo auto"
           ],
-          "certa": 3,
-          "explica": "No -p o modo inicial é o Manual e não há quem aprove; por isso o comando é negado. A aula 5 usa --allowedTools para liberar só o teste.",
-          "ref": "diagrama"
+          "certa": 2,
+          "explica": "O -p começa no Manual e não tem a quem perguntar: o que precisaria de aprovação é recusado. Libera-se com --allowedTools ou escolhendo o modo.",
+          "ref": "codigo"
         }
       ]
     },

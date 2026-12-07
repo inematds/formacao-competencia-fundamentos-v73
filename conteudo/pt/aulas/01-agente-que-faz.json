@@ -260,7 +260,7 @@
     {
       "tipo": "conferidor",
       "titulo": "Confira as suas tarefas",
-      "sub": "Cole as suas linhas (ou carregue o .txt). A página confere a forma: número, uma só escolha entre chat, cowork e code, e um porquê com pelo menos 8 letras. Se a escolha faz sentido, quem julga é você.",
+      "sub": "Cole as suas linhas (ou carregue o .txt). A página confere a forma: número, uma só escolha entre chat, cowork e code, e um porquê com pelo menos 8 letras. As palavras chat, cowork e code só podem aparecer na 3ª coluna: se a tarefa falar do \"chat do site\", escreva \"atendimento do site\". Se a escolha faz sentido, quem julga é você.",
       "arquivo": "minhas-tarefas.txt",
       "rot": "Cole aqui as suas tarefas (uma por linha):",
       "modelo": "1 | tarefa | chat, cowork ou code | porque ...\n2 | ...\n3 | ...\n4 | ...",
@@ -325,25 +325,25 @@
         {
           "p": "O que o Claude Code tem que o chat não tem?",
           "opcoes": [
-            "Um modelo mais inteligente que o do chat",
-            "Uma memória maior de todas as conversas que você já teve com ele",
-            "Acesso: lê, muda e roda coisas no seu computador",
-            "Respostas mais curtas e diretas"
+            "Um modelo maior que o do app do chat",
+            "Acesso aos seus arquivos e comandos",
+            "Memória de todas as suas conversas",
+            "Uma janela de contexto sem limite"
           ],
-          "certa": 2,
-          "explica": "É o mesmo cérebro com outras mãos. O erro comum é achar que o modelo é outro; a diferença está nas ferramentas que ele pode usar.",
+          "certa": 1,
+          "explica": "O modelo pode ser o mesmo. A diferença são as mãos: ele lê, muda e roda coisas no seu computador, e por isso verifica sozinho.",
           "ref": "diagrama"
         },
         {
           "p": "Qual fase do loop o chat não faz por você?",
           "opcoes": [
-            "Verificar rodando o teste",
-            "Ler o pedido",
-            "Escrever uma resposta",
-            "Sugerir uma mudança no texto que você colou"
+            "Ler o pedido e o código colado",
+            "Escrever a correção",
+            "Rodar o teste e conferir",
+            "Explicar o erro"
           ],
-          "certa": 0,
-          "explica": "O chat escreve e sugere, mas não roda nada no seu computador; quem testa é você. No Claude Code o próprio agente roda e lê o resultado.",
+          "certa": 2,
+          "explica": "No chat, quem roda e confere é você. O agente fecha o loop: age e verifica.",
           "ref": "fluxo"
         },
         {
@@ -352,22 +352,22 @@
             "Chat, colando nota por nota",
             "Cowork, apontando a pasta",
             "Code, criando um programa novo",
-            "Nenhum dos três consegue"
+            "Code, mas só no modo plan"
           ],
           "certa": 1,
-          "explica": "São documentos numa pasta, sem código: o cowork trabalha com os arquivos da pasta. Colar 40 notas no chat é você virando carteiro de novo.",
+          "explica": "São documentos numa pasta, sem código: o Cowork trabalha direto na pasta. O chat obrigaria a colar uma por uma; o Code serve quando há programa e teste.",
           "ref": "diagrama"
         },
         {
           "p": "O loop termina quando…",
           "opcoes": [
-            "o agente acha que ficou bom",
-            "a janela de contexto enche e ele precisa parar no meio",
+            "o agente diz que acabou",
+            "o agente explica tudo o que mudou no código",
             "o pronto do pedido é verdade e há prova",
-            "você para de responder"
+            "o modelo para de usar ferramentas"
           ],
           "certa": 2,
-          "explica": "Sem um pronto conferível, o agente para quando parece bom. Com ele, para quando a prova bate (aula 5).",
+          "explica": "\"Pronto\" é um critério que se confere (teste passa, arquivo existe), não a opinião do agente.",
           "ref": "fluxo"
         }
       ]
@@ -387,6 +387,10 @@
         {
           "t": "Lugar certo",
           "texto": "Conversa no chat, documentos de uma pasta no cowork, programa no code."
+        },
+        {
+          "t": "Terminal ou janela?",
+          "texto": "O Claude Code também roda no app de desktop e no editor (VS Code), com o mesmo motor. O curso começa pelo terminal porque ali tudo fica à vista: o comando, a saída e a prova, igual em qualquer máquina."
         }
       ]
     },

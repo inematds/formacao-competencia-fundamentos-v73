@@ -19,8 +19,8 @@
   "videos": {},
   "inicio": {
     "kicker": "Curso 1 de 15 · 7 aulas · Claude Code no terminal",
-    "titulo": "Pare de copiar e colar: deixe o agente ler, mudar, rodar e conferir por você",
-    "lead": "No chat, quem leva o texto de um lado para o outro é você. No Claude Code, o agente abre os arquivos, muda, roda o teste e confere sozinho. Em sete aulas você instala, abre na pasta certa, trava o que ele não pode ler, pede com \"pronto quando\" e termina com um comando seu, feito a partir da documentação de uma API.",
+    "titulo": "Pare de copiar e colar: com o Claude Code, o agente lê, muda, roda e confere por você",
+    "lead": "No chat, quem leva o texto de um lado para o outro é você. No Claude Code, o agente abre os arquivos, muda, roda o teste e confere sozinho. Em sete aulas você abre o terminal pela primeira vez, instala, protege o arquivo das senhas, aprende a dizer quando a tarefa está pronta e termina com um comando de terminal feito por você.",
     "cta": "Começar pela aula 1",
     "cta2": {
       "t": "Ver o kit no GitHub",
@@ -52,7 +52,7 @@
         "t": "Para quem é",
         "itens": [
           "Quem usa o Claude ou o ChatGPT no chat e quer que a IA faça a tarefa, não só descreva.",
-          "Quem nunca abriu o terminal ou abriu pouco: a aula 2 começa do zero, com um ensaio sem risco.",
+          "Quem nunca abriu o terminal ou abriu pouco: a aula 2 mostra onde ele fica no Mac, no Windows e no Linux, e tem um ensaio sem risco.",
           "Quem tem um plano pago do Claude com Claude Code (o gratuito não inclui). Faça uma aula por vez, aplicando no kit."
         ]
       },
